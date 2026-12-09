@@ -8,6 +8,7 @@
 // same honest fallback the /programs catalogue cards already use for programs with no image.
 import { INTERESTS, type Interest } from "@/lib/access";
 import { AI_PROGRAM_HREF, DM_PROGRAM_HREF } from "@/lib/program-routes";
+import { SOFTWARE_COURSES } from "./software-courses";
 
 export interface ActiveProgram {
   category: string;
@@ -51,10 +52,19 @@ export const ACTIVE_PROGRAMS: ActiveProgram[] = [
   // Restore by putting this object back (see git history for this commit) with its href, image and video.
 ];
 
-/** `href`'s program as its plain catalogue name (e.g. "Digital Marketing"), usable as an access-form Interest value;
- * null when `href` isn't an active program or its title isn't one of the fixed Interest options, in which case no
- * brochure/interest-gated action should be offered for it. */
-export function activeProgramInterest(href: string): Interest | null {
+/** A course whose brochure can be downloaded: `name` is what the visitor sees ("Adobe After Effects"), `interest` is the
+ * fixed access-form option recorded for the lead (the server only accepts values from INTERESTS). */
+export interface BrochureTarget {
+  name: string;
+  interest: Interest;
+}
+
+/** The brochure target for `href`, or null when the course has no brochure on file, in which case no brochure or
+ * interest-gated action should be offered for it. The AI Program and Digital Marketing are their own Interest options;
+ * every single-software course is recorded as "Courses" (its exact name is logged with the download itself). */
+export function brochureCourseFor(href: string): BrochureTarget | null {
   const title = ACTIVE_PROGRAMS.find((p) => p.href === href)?.title;
-  return title && (INTERESTS as readonly string[]).includes(title) ? (title as Interest) : null;
+  if (title && (INTERESTS as readonly string[]).includes(title)) return { name: title, interest: title as Interest };
+  const software = SOFTWARE_COURSES.find((c) => `/programs/${c.slug}` === href);
+  return software ? { name: software.title, interest: "Courses" } : null;
 }

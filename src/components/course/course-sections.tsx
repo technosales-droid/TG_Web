@@ -4,12 +4,13 @@ import { ArrowRight, Check, Layers, Star } from "lucide-react";
 import { Media } from "./media";
 import { COURSE_DETAILS, relatedOf, type CourseDetail } from "@/data/course-details";
 import { FACULTY } from "@/data/institute";
-import { PROGRAM_FACTS } from "@/data/business-facts";
+import { PROGRAM_FACTS, structureFact } from "@/data/business-facts";
 import { PROGRAM_FAQS } from "@/data/program-faqs";
 import { CurriculumAccordion, ExpandableText } from "./course-client";
 import { INCLUDE_ICON } from "./include-icon";
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const MORE_PROGRAMS_SHOWN = 6;
 
 // Dense, platform-style blocks: a bold heading and the content, with no large marketing padding.
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -45,7 +46,8 @@ function KeyFactsTable({ slug }: { slug: string }) {
     ...(f.duration ? ([["Duration", f.duration]] as [string, string][]) : []),
     ["Mode", f.mode],
     ["Location", f.location],
-    ["Modules", `${f.moduleCount} modules, ${f.topicCount} topics`],
+    ...(f.sessions ? ([["Live sessions", f.sessions]] as [string, string][]) : []),
+    structureFact(f),
     ["Projects", f.projectsLabel.charAt(0).toUpperCase() + f.projectsLabel.slice(1)],
     ...(f.learningTracks ? ([["Learning tracks", f.learningTracks.join(" & ")]] as [string, string][]) : []),
     ...(f.fee ? ([["Fee", f.fee]] as [string, string][]) : []),
@@ -73,7 +75,8 @@ function KeyFactsTable({ slug }: { slug: string }) {
 export function CourseMain({ course: c }: { course: CourseDetail }) {
   const related = relatedOf(c);
   const shown = new Set([c.slug, ...related.map((r) => r.slug)]);
-  const more = COURSE_DETAILS.filter((x) => !shown.has(x.slug));
+  // The first few only: with every course on the site, listing all of them under each page is a wall of cards.
+  const more = COURSE_DETAILS.filter((x) => !shown.has(x.slug)).slice(0, MORE_PROGRAMS_SHOWN);
   const instructor = instructorOf(c);
 
   return (
@@ -397,8 +400,17 @@ export function CourseMain({ course: c }: { course: CourseDetail }) {
               </li>
             ))}
           </ul>
+          <p className="mt-5">
+            <Link href="/programs" className={`inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline ${FOCUS}`}>
+              View all programs
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </p>
         </Section>
       )}
+
+      {/* Trademark / non-affiliation line, for the single-software courses. */}
+      {c.disclaimer && <p className="py-6 text-sm leading-relaxed text-muted-foreground">{c.disclaimer}</p>}
     </div>
   );
 }

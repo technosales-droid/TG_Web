@@ -10,9 +10,9 @@ import { ProgramsHero } from "@/components/programs/programs-hero";
 // active-programs.ts) -- this page no longer lists or links it, so its own metadata shouldn't claim it does.
 // Restore the original wording once the course is back.
 export const metadata: Metadata = buildMetadata({
-  title: "Programs | AI & Digital Marketing | Nashik",
+  title: "Programs & Software Courses | Nashik",
   description:
-    "Explore Techno Gurukul's practical, offline programs in Nashik: a Complete Applied AI Program and a Digital Marketing course, built around hands-on projects.",
+    "Explore Techno Gurukul's programs in Nashik: Applied AI, Digital Marketing and single-software courses in design, video, 3D and game engines, online or offline.",
   path: "/programs",
 });
 

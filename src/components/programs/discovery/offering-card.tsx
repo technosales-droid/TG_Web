@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Gamepad2, Megaphone, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Box, Clapperboard, Gamepad2, Megaphone, Sparkles, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import type { Offering } from "@/data/programs";
 import type { ViewMode } from "./program-utils";
@@ -9,6 +9,9 @@ const CATEGORY_VISUAL: Record<string, { tone: string; icon: LucideIcon }> = {
   "ai-program": { tone: "from-[#0b3d50] via-primary/80 to-brand-sky/60", icon: Sparkles },
   "digital-marketing": { tone: "from-primary via-primary/70 to-brand-sky/50", icon: Megaphone },
   "game-development": { tone: "from-brand-sky/80 via-primary/70 to-[#0b3d50]", icon: Gamepad2 },
+  "design-and-video": { tone: "from-[#0b3d50] via-primary/70 to-brand-sky/50", icon: Clapperboard },
+  "3d-art-and-animation": { tone: "from-primary via-[#0d5674] to-brand-sky/60", icon: Box },
+  "game-engines-and-cinematics": { tone: "from-brand-sky/70 via-[#0d5674] to-[#0b3d50]", icon: Gamepad2 },
 };
 
 const MAX_TAGS = 4;

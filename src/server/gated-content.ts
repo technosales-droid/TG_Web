@@ -7,9 +7,10 @@
 //
 // Nothing has been published yet, so both maps are empty. To publish: add the record to the public data file with
 // `sample: false` (and, for a project, the permission fields), then add its full content below under the same slug.
-import { ACTIVE_PROGRAMS } from "@/data/active-programs";
+import { ALL_OFFERINGS } from "@/data/programs";
 import { PROJECTS, isProjectPublic, type Project } from "@/data/projects";
 import { RESOURCES, isResourcePublic } from "@/data/resources";
+import { SOFTWARE_COURSES } from "@/data/software-courses";
 import { sourceTypeForCreator, type SourceType } from "@/lib/access";
 import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG } from "@/lib/program-routes";
 
@@ -67,7 +68,7 @@ export interface GatedBrochureContent {
 
 // If a course's real PDF isn't in /private-content yet, point its entry at a filename that doesn't exist: the
 // download stays gated and correctly answers "not found" (see the file route) rather than a broken link, until
-// the real PDF is added at that exact path. Keyed by the course's existing route slug (ACTIVE_PROGRAMS' href),
+// the real PDF is added at that exact path. Keyed by the course's existing route slug (its /programs href),
 // so a popup or card only ever needs to know the course, never a filename.
 const BROCHURE_CONTENT: Record<string, GatedBrochureContent> = {
   [AI_PROGRAM_SLUG]: {
@@ -83,9 +84,25 @@ const BROCHURE_CONTENT: Record<string, GatedBrochureContent> = {
     contentType: "application/pdf",
   },
   // TEMPORARY: Game Development's brochure entry removed while the course is paused -- see active-programs.ts.
-  // The validation loop below requires every entry here to match an ACTIVE_PROGRAMS course, so this and that
-  // removal must travel together; restore both at once.
+  // The validation loop below requires every entry here to match a course in the Programs catalogue, so this and
+  // that removal must travel together; restore both at once.
+
+  // The single-software courses: one brochure each, with the fees and EMI plans that the open site does not show.
+  ...Object.fromEntries(
+    SOFTWARE_COURSES.map((c): [string, GatedBrochureContent] => [
+      c.slug,
+      {
+        kind: "file",
+        file: c.brochureFile,
+        downloadName: `techno-gurukul-${c.slug.replace(/-course-nashik$/, "")}-brochure.pdf`,
+        contentType: "application/pdf",
+      },
+    ])
+  ),
 };
+
+/** Whether `slug` is a course in the Programs catalogue (AI, Digital Marketing and the software courses). */
+const isCatalogueCourse = (slug: string) => ALL_OFFERINGS.some((o) => o.href === `/programs/${slug}`);
 
 const isSafeUrl = (u: string) => /^(https:\/\/|\/)[^\s]+$/.test(u);
 // Images and videos are shown on this site, so they must be files it hosts (the Content Security Policy blocks others).
@@ -105,7 +122,7 @@ for (const [slug, c] of Object.entries(RESOURCE_CONTENT)) {
   if (c.kind === "file" && !/^[a-z0-9][a-z0-9._-]*$/i.test(c.file)) throw new Error(`[gated-content] "${slug}" has an unsafe file name`);
 }
 for (const [slug, c] of Object.entries(BROCHURE_CONTENT)) {
-  if (!ACTIVE_PROGRAMS.some((p) => p.href === `/programs/${slug}`)) throw new Error(`[gated-content] no active course "${slug}"`);
+  if (!isCatalogueCourse(slug)) throw new Error(`[gated-content] no active course "${slug}"`);
   if (!/^[a-z0-9][a-z0-9._-]*$/i.test(c.file)) throw new Error(`[gated-content] "${slug}" has an unsafe file name`);
 }
 
@@ -127,8 +144,7 @@ export function getGatedResource(slug: string) {
 
 /** A course's brochure. `slug` is the course's own route slug (see src/lib/program-routes.ts), not a separate id. */
 export function getGatedBrochure(slug: string) {
-  const course = ACTIVE_PROGRAMS.some((p) => p.href === `/programs/${slug}`);
   const content = BROCHURE_CONTENT[slug];
-  if (!course || !content) return null;
+  if (!isCatalogueCourse(slug) || !content) return null;
   return { sourceType: "brochure" as const, content };
 }

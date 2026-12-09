@@ -25,7 +25,7 @@ const STATIC_PATHS = [
 
 // Bump this whenever a meaningful round of content changes lands across the static pages and program pages below
 // (none of which carry their own per-page "last updated" date the way legal pages or blog posts do).
-const SITE_CONTENT_DATE = "2026-10-08";
+const SITE_CONTENT_DATE = "2026-12-09";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.map((path) => ({

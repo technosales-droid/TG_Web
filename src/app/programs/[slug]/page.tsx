@@ -12,6 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG, GD_PROGRAM_SLUG } from "@/lib/program-routes";
 import { PROGRAM_FAQS } from "@/data/program-faqs";
+import { getSoftwareCourse, softwareSeo } from "@/data/software-courses";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,7 +46,8 @@ const SEO_COPY: Record<string, { title: string; description: string }> = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = getCourseDetail((await params).slug);
   if (!course) return {};
-  const seo = SEO_COPY[course.slug];
+  const software = getSoftwareCourse(course.slug);
+  const seo = SEO_COPY[course.slug] ?? (software ? softwareSeo(software) : undefined);
   return buildMetadata({
     title: seo?.title ?? `${course.title} | Techno Gurukul`,
     description: seo?.description ?? course.description,
@@ -82,7 +84,7 @@ export default async function Page({ params }: Props) {
             ? {
                 hasCourseInstance: {
                   "@type": "CourseInstance",
-                  courseMode: "onsite",
+                  courseMode: /online/i.test(facts.mode) ? ["onsite", "online"] : "onsite",
                   location: {
                     "@type": "Place",
                     name: BUSINESS.name,

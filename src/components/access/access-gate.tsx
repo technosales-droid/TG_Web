@@ -53,6 +53,7 @@ export function AccessGate({
   title,
   text,
   presetInterest,
+  presetLabel,
 }: {
   source: AccessSource;
   onGranted: (s: GrantedSession) => void;
@@ -63,6 +64,8 @@ export function AccessGate({
   /** When set, the "interested in" field is fixed to this and shown as the course the visitor is downloading/opening,
    * rather than an open choice: there is nothing to ask again. */
   presetInterest?: Interest;
+  /** The name shown in that fixed field, when it should be more specific than `presetInterest` (e.g. the exact course). */
+  presetLabel?: string;
 }) {
   const uid = useId();
   const [openedAt] = useState(() => Date.now());
@@ -157,7 +160,7 @@ export function AccessGate({
               className={cn(FIELD, "h-11 appearance-none pr-10", !v.interest && "text-muted-foreground", errors.interest && INVALID, presetInterest && "text-foreground disabled:opacity-100")}
             >
               {presetInterest ? (
-                <option value={presetInterest}>{presetInterest}</option>
+                <option value={presetInterest}>{presetLabel ?? presetInterest}</option>
               ) : (
                 <>
                   <option value="">Select an option</option>

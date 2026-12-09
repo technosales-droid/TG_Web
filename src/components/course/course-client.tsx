@@ -77,6 +77,7 @@ export function CurriculumAccordion({ modules, unitLabel = "Module" }: { modules
                     ))}
                   </ul>
                 ) : null}
+                {m.blurb && <p className="text-base leading-relaxed text-foreground">{m.blurb}</p>}
                 {m.summary && (
                   <p className="mt-3 border-t border-primary/10 pt-3 text-base leading-relaxed text-foreground">
                     <span className="font-semibold text-primary">Skill development: </span>

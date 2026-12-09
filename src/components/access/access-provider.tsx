@@ -13,6 +13,8 @@ export interface GateDisplay {
   title?: string;
   text?: string;
   presetInterest?: Interest;
+  /** What the fixed "Course" field shows, when it should read more specifically than `presetInterest` itself. */
+  presetLabel?: string;
 }
 
 interface AccessContextValue {
@@ -134,6 +136,7 @@ export function AccessProvider({ children }: { children: ReactNode }) {
               title={gate.display?.title}
               text={gate.display?.text}
               presetInterest={gate.display?.presetInterest}
+              presetLabel={gate.display?.presetLabel}
               onGranted={(g) => {
                 setSession({ status: "granted", ...g });
                 loading.current = Promise.resolve({ status: "granted", ...g });

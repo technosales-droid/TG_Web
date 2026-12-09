@@ -8,6 +8,7 @@
 // the AI Program are hand-written below, since both are modelled as a Program (not a Course) in
 // catalogue.ts.
 import { AI_PROGRAM_HREF, AI_PROGRAM_SLUG, DM_PROGRAM_HREF, DM_PROGRAM_SLUG } from "@/lib/program-routes";
+import { SOFTWARE_CATEGORIES, SOFTWARE_COURSES, type SoftwareCourse } from "./software-courses";
 
 export interface OfferingImage {
   src: string | null;
@@ -74,6 +75,24 @@ const AI_PROGRAM_OFFERING: Offering = {
   flagship: true,
 };
 
+// A single-software course as a catalogue card (see software-courses.ts). No course photo exists yet, so the card
+// uses its category's icon + gradient, the same honest fallback other imageless programs get.
+const softwareOffering = (c: SoftwareCourse): Offering => ({
+  id: c.slug,
+  slug: c.slug,
+  title: c.title,
+  subtitle: c.subtitle,
+  description: c.description,
+  duration: c.duration,
+  mode: "Online or Offline",
+  location: "Nashik, Maharashtra",
+  tags: c.tags,
+  tools: c.tools,
+  href: `/programs/${c.slug}`,
+  image: { src: null, alt: "" },
+  status: "active",
+});
+
 export const PROGRAM_CATEGORIES: ProgramCategory[] = [
   {
     id: "ai-program",
@@ -89,6 +108,13 @@ export const PROGRAM_CATEGORIES: ProgramCategory[] = [
     description: "Practical, in-person digital marketing training covering strategy through to execution.",
     offerings: [DIGITAL_MARKETING_OFFERING],
   },
+  ...SOFTWARE_CATEGORIES.map((cat) => ({
+    id: cat.slug,
+    slug: cat.slug,
+    name: cat.name,
+    description: cat.description,
+    offerings: SOFTWARE_COURSES.filter((c) => c.categorySlug === cat.slug).map(softwareOffering),
+  })),
   // TEMPORARY: the "game-development" category (Game Development Professional Program) is paused -- admissions
   // closed, brochure withdrawn. Removing it here is what actually hides it from /programs (ALL_OFFERINGS below)
   // and, downstream, from generateStaticParams (programs/[slug]/page.tsx), sitemap.ts, llms.txt and

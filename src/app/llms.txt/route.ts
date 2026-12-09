@@ -1,6 +1,6 @@
 import { getBlogPosts } from "@/data/blogs";
 import { COURSE_DETAILS } from "@/data/course-details";
-import { BUSINESS, PROGRAM_FACTS } from "@/data/business-facts";
+import { BUSINESS, PROGRAM_FACTS, structureFact } from "@/data/business-facts";
 import { PROGRAM_FAQS } from "@/data/program-faqs";
 import { LEARNING_PROJECTS_RESOURCES_ENABLED } from "@/lib/feature-flags";
 import { SITE_URL } from "@/lib/site";
@@ -24,7 +24,8 @@ function programBlock(slug: string): string {
       ...(f.duration ? [`- Duration: ${f.duration}`] : []),
       `- Mode: ${f.mode}`,
       `- Location: ${f.location}`,
-      `- Modules: ${f.moduleCount} modules, ${f.topicCount} topics`,
+      ...(f.sessions ? [`- Live sessions: ${f.sessions}`] : []),
+      `- ${structureFact(f)[0]}: ${structureFact(f)[1]}`,
       `- Projects: ${f.projectsLabel.charAt(0).toUpperCase() + f.projectsLabel.slice(1)}`,
       ...(f.learningTracks ? [`- Learning tracks: ${f.learningTracks.join(" & ")}`] : []),
       ...(f.fee ? [`- Fee: ${f.fee}`] : []),
@@ -54,8 +55,10 @@ export async function GET() {
   const body = `# ${BUSINESS.name}
 
 > ${BUSINESS.name} is a Nashik-based learning institute offering a Complete Applied AI Program as its signature
-> course, alongside a practical Digital Marketing course and a Game Development course, all taught offline, in
-> person, in Nashik, Maharashtra, India.
+> course, alongside a practical Digital Marketing course and single-software courses in design, video, 3D art and
+> game engines (Photoshop, Illustrator, Premiere Pro, After Effects, DaVinci Resolve, Maya, Blender, Substance 3D
+> Painter, Marmoset Toolbag, Unity and Unreal Engine). The AI and Digital Marketing programs are taught in person
+> in Nashik, Maharashtra, India; the software courses can be taken online or offline.
 
 ## Programs
 

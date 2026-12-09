@@ -70,7 +70,8 @@ export function AvailableCourses() {
             Start With What&rsquo;s Available Today.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            The AI Program and Digital Marketing are open for enrolment at our Nashik institute right now.
+            The AI Program and Digital Marketing are open for enrolment at our Nashik institute right now, alongside
+            single-software courses in design, video, 3D and game engines that you can take online or offline.
             Everything else further down the page is on the way.
           </p>
         </div>
@@ -85,6 +86,13 @@ export function AvailableCourses() {
             <CourseCard key={program.href} program={program} signature={i === 0} />
           ))}
         </div>
+
+        <p className={cn("mt-8 text-center transition-all delay-300 duration-700", visible ? "opacity-100" : "opacity-0")}>
+          <Link href="/programs" className="inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary hover:underline">
+            Browse all programs, including software courses
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
+        </p>
       </div>
     </section>
   );

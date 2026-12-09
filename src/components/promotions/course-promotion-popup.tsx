@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Download, X } from "lucide-react";
 import { useModal } from "@/components/learning/projects/use-modal";
 import { buttonVariants } from "@/components/ui/button";
-import { activeProgramInterest } from "@/data/active-programs";
+import { brochureCourseFor } from "@/data/active-programs";
 import { COURSE_PROMOTIONS, type PromotionMessage } from "@/data/course-promotions";
 import { cn } from "cn";
 import { useBrochureDownload } from "./brochure-download";
@@ -101,14 +101,14 @@ export function CoursePromotionPopup() {
   if (!current) return brochureViewer;
   const promo = COURSE_PROMOTIONS.find((p) => p.courseId === current.courseId)!;
   const { headline, description, ctaLabel } = current.message;
-  const brochureInterest = activeProgramInterest(promo.href);
+  const brochureTarget = brochureCourseFor(promo.href);
 
   const downloadBrochure = async () => {
-    if (!brochureInterest || brochureBusy) return;
+    if (!brochureTarget || brochureBusy) return;
     setBrochureBusy(true);
     close(); // one dialog at a time: the access-gate/brochure dialog takes over from here
     try {
-      await openBrochure({ slug: current.courseId, name: brochureInterest });
+      await openBrochure({ slug: current.courseId, ...brochureTarget });
     } finally {
       setBrochureBusy(false);
     }
@@ -178,7 +178,7 @@ export function CoursePromotionPopup() {
               {ctaLabel ?? `Explore ${promo.courseName}`}
               <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
-            {brochureInterest && (
+            {brochureTarget && (
               <button
                 type="button"
                 onClick={downloadBrochure}
@@ -189,7 +189,7 @@ export function CoursePromotionPopup() {
                 )}
               >
                 <Download className="size-4 shrink-0" aria-hidden="true" />
-                <span className="min-w-0">Download {brochureInterest} Brochure</span>
+                <span className="min-w-0">Download {brochureTarget.name} Brochure</span>
               </button>
             )}
           </div>

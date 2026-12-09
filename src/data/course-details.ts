@@ -12,6 +12,7 @@ import { DIGITAL_MARKETING_CURRICULUM } from "./course-catalogue";
 import { ALL_OFFERINGS } from "./programs";
 import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG, GD_PROGRAM_SLUG } from "@/lib/program-routes";
 import { PROGRAM_FACTS } from "./business-facts";
+import { SOFTWARE_COURSES, SOFTWARE_HOW_IT_RUNS, SOFTWARE_HOW_IT_RUNS_GAMES, SOFTWARE_INCLUDES, type SoftwareCourse } from "./software-courses";
 
 export interface CourseLesson {
   title: string;
@@ -24,6 +25,9 @@ export interface CourseModule {
   summary?: string;
   /** A short caveat about the module (e.g. project selection depending on the candidate), shown under its topics. */
   note?: string;
+  /** A plain one-line description of the module, shown as written (no "Skill development" label), for a course that
+   * summarises each level instead of listing its topics. */
+  blurb?: string;
   duration?: string;
   lessons: CourseLesson[];
 }
@@ -103,6 +107,8 @@ export interface CourseDetail {
   portfolioNote?: string;
   /** The site's own learning-journey stages (see AboutStages), restated with this program's own detail under each. */
   practicalLearningStages?: { title: string; text: string }[];
+  /** A short trademark / non-affiliation line shown at the foot of the page (single-software courses). */
+  disclaimer?: string;
   /** Slugs. Unset uses other courses in the same category. */
   relatedCourses?: string[];
   reviews: CourseReview[];
@@ -316,6 +322,29 @@ const AI_CURRICULUM: CourseModule[] = [
     "A demonstrated AI assistant or agentic workflow, test notes, a simple interface or workflow map, a project readme and a portfolio presentation. All practice uses simulated data; consequential actions stay under human control."
   ),
 ];
+
+// A single-software course (software-courses.ts): each level as a one-line summary, never the full syllabus. Fees are
+// deliberately absent; they are inside the gated brochure.
+const softwareOverride = (c: SoftwareCourse): Override => ({
+  seoH1: `${c.title} Course in Nashik`,
+  note: "Choose Online or Offline: the lectures, assignments and projects are the same.",
+  learningOutcomes: c.outcomes,
+  projectsCount: c.projectCount,
+  curriculumUnitLabel: c.unit,
+  curriculum: c.levels.map((l) => ({ title: l.title, blurb: l.summary, lessons: [] })),
+  projectTracks: c.projects,
+  requirements: c.requirements,
+  programPhilosophy: c.unit === "Stage" ? SOFTWARE_HOW_IT_RUNS_GAMES : SOFTWARE_HOW_IT_RUNS,
+  includes: [
+    { label: c.sessions, icon: "practice" },
+    { label: SOFTWARE_INCLUDES[0], icon: "practice" },
+    { label: `${c.projectsLabel.charAt(0).toUpperCase()}${c.projectsLabel.slice(1)} with mentor review`, icon: "projects" },
+    { label: SOFTWARE_INCLUDES[1], icon: "tools" },
+  ],
+  disclaimer: c.trademark,
+});
+
+const SOFTWARE_OVERRIDES: Record<string, Override> = Object.fromEntries(SOFTWARE_COURSES.map((c) => [c.slug, softwareOverride(c)]));
 
 const OVERRIDES: Record<string, Override> = {
   [DM_PROGRAM_SLUG]: {
@@ -702,7 +731,7 @@ const OVERRIDES: Record<string, Override> = {
 };
 
 export const COURSE_DETAILS: CourseDetail[] = ALL_OFFERINGS.map((o) => {
-  const ov = OVERRIDES[o.slug] ?? {};
+  const ov = OVERRIDES[o.slug] ?? SOFTWARE_OVERRIDES[o.slug] ?? {};
   const tools = o.tools ?? [];
   const curriculum = ov.curriculum ?? [];
   const includes: CourseDetail["includes"] = [

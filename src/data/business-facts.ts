@@ -5,6 +5,7 @@
 // value for an unknown field anywhere else in the codebase; render nothing for it instead.
 import { SITE_URL } from "@/lib/site";
 import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG, GD_PROGRAM_SLUG } from "@/lib/program-routes";
+import { SOFTWARE_COURSES, softwareDurationIso } from "./software-courses";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -58,7 +59,12 @@ export interface ProgramFacts {
   mode: string;
   location: string;
   moduleCount: number;
-  topicCount: number;
+  /** Null for a course that summarises its modules and does not count topics (the single-software courses). */
+  topicCount: number | null;
+  /** What `moduleCount` counts, when it is not "modules" (e.g. "levels", "stages"). */
+  moduleLabel?: string;
+  /** How the teaching is delivered and how much of it there is, e.g. "32 live lectures of 2 hours". */
+  sessions?: string;
   /** The single canonical phrase for "what you'll build", lowercase/mid-sentence form (e.g. "5 projects", "up to
    * 4 live project tracks"). Every consumer -- the answer summary, the key-facts table, the FAQ answer and
    * llms.txt -- reads this same field, so the wording can't drift between them. Capitalise it yourself where a
@@ -76,7 +82,39 @@ export interface ProgramFacts {
   emi: string | null;
 }
 
+/** "Modules: 18 modules, 205 topics" for the older programs; "Structure: 10 levels" for a course that counts no topics. */
+export function structureFact(f: ProgramFacts): [label: string, value: string] {
+  return f.topicCount === null
+    ? ["Structure", `${f.moduleCount} ${f.moduleLabel ?? "modules"}`]
+    : ["Modules", `${f.moduleCount} modules, ${f.topicCount} topics`];
+}
+
 export const PROGRAM_FACTS: Record<string, ProgramFacts> = {
+  // The single-software courses: every figure is the course's own brochure. Fee, batch, timings, eligibility and
+  // certificate stay null on purpose (see software-courses.ts).
+  ...Object.fromEntries(
+    SOFTWARE_COURSES.map((c): [string, ProgramFacts] => [
+      c.slug,
+      {
+        duration: c.duration.toLowerCase(),
+        durationIso: softwareDurationIso(c),
+        mode: "Online or Offline",
+        location: "Nashik, Maharashtra",
+        moduleCount: c.levels.length,
+        topicCount: null,
+        moduleLabel: `${c.unit.toLowerCase()}s`,
+        sessions: c.sessions,
+        projectsLabel: c.projectsLabel,
+        fee: null,
+        nextBatch: null,
+        timings: null,
+        eligibility: null,
+        certificate: null,
+        demoClassAvailable: null,
+        emi: null,
+      },
+    ])
+  ),
   [DM_PROGRAM_SLUG]: {
     duration: "3–3.5 months",
     durationIso: "P3M",

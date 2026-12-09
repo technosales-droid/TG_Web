@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { ACTIVE_PROGRAMS } from "@/data/active-programs";
+import { SOFTWARE_COURSES } from "@/data/software-courses";
 import { footerContact } from "@/components/layout/footer-data";
 import { useConsent } from "@/lib/consent";
 import { trackContact } from "@/lib/track";
@@ -51,8 +52,10 @@ function useScrollSettled() {
  * program studios that aren't open for enrolment yet) falls back to the generic message. */
 function whatsappMessageFor(pathname: string): string {
   const program = ACTIVE_PROGRAMS.find((p) => pathname === p.href || pathname.startsWith(`${p.href}/`));
-  return program
-    ? `Hi Techno Gurukul, I would like to know more about the ${program.title} program.`
+  if (program) return `Hi Techno Gurukul, I would like to know more about the ${program.title} program.`;
+  const software = SOFTWARE_COURSES.find((c) => pathname === `/programs/${c.slug}` || pathname.startsWith(`/programs/${c.slug}/`));
+  return software
+    ? `Hi Techno Gurukul, I would like to know more about the ${software.title} course.`
     : "Hi Techno Gurukul, I would like to know more about your courses.";
 }
 

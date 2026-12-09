@@ -11,8 +11,10 @@ import { cn } from "cn";
 export interface BrochureCourse {
   /** The course's own route slug (see src/lib/program-routes.ts); also the brochure's sourceId. */
   slug: string;
-  /** Shown as "Download the {name} Brochure", and used as the pre-filled Course field. */
-  name: Interest;
+  /** Shown as "Download the {name} Brochure", and as the pre-filled Course field. */
+  name: string;
+  /** The fixed access-form option recorded for the lead (the server only accepts values from INTERESTS). */
+  interest: Interest;
 }
 
 type State = { status: "loading" } | { status: "ready"; downloadName: string; blobUrl: string } | { status: "missing" } | { status: "error"; message: string };
@@ -39,7 +41,7 @@ export function useBrochureDownload() {
   const open = async (course: BrochureCourse) => {
     const granted = await requireAccess(
       { sourceType: "brochure", sourceId: course.slug },
-      { title: `Download the ${course.name} Brochure`, text: "Enter your details and the brochure is yours.", presetInterest: course.name }
+      { title: `Download the ${course.name} Brochure`, text: "Enter your details and the brochure is yours.", presetInterest: course.interest, presetLabel: course.name }
     );
     if (!granted) return; // visitor closed the access form; nothing downloaded, nothing claimed
 

@@ -20,7 +20,7 @@ export function CourseHeader({ course: c }: { course: CourseDetail }) {
     c.level && { Icon: BarChart3, text: c.level },
     c.duration && { Icon: Clock, text: c.duration },
     c.learningMode && { Icon: Monitor, text: c.learningMode },
-    c.curriculum.length > 0 && { Icon: Layers, text: `${c.curriculum.length} modules` },
+    c.curriculum.length > 0 && { Icon: Layers, text: `${c.curriculum.length} ${(c.curriculumUnitLabel ?? "Module").toLowerCase()}s` },
     c.projectsCount !== undefined && { Icon: Hammer, text: `${c.projectsCount} projects` },
     c.certificate !== undefined && { Icon: Award, text: c.certificate ? "Certificate" : "No certificate" },
   ].filter(Boolean) as { Icon: LucideIcon; text: string }[];

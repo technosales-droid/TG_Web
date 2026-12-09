@@ -9,6 +9,8 @@ import { cn } from "cn";
 // Marketing are not in this list: they are already available and covered by the Available Courses section
 // above. (Game Development is also absent here -- it's TEMPORARILY paused, not "coming soon"; see
 // active-programs.ts.)
+// "3D Design & Animation" was removed from this list on 2026-12-09: the Maya, Blender, Substance 3D Painter and
+// Marmoset Toolbag courses are now live, so it is no longer a future direction.
 const COMING_SOON_PROGRAMS = [
   {
     title: "Cybersecurity",
@@ -39,12 +41,6 @@ const COMING_SOON_PROGRAMS = [
     description: "Understand modern cloud infrastructure, deployment workflows, automation and the systems that support digital products.",
     image: "/brand/programs-cloud-devops.jpg",
     alt: "A person reviewing a laptop in a server room lined with data racks",
-  },
-  {
-    title: "3D Design & Animation",
-    description: "Explore 3D modelling, visual design, animation and digital environments through creative project-based work.",
-    image: "/brand/programs-3d-animation.jpg",
-    alt: "A digital art tablet displaying character illustration software",
   },
   {
     title: "Blockchain & Web3",
@@ -120,8 +116,8 @@ export function ComingSoonPrograms() {
             </h2>
 
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              These are future directions we&rsquo;re exploring, not open for enrolment yet. The AI Program and
-              Digital Marketing are the courses available today.
+              These are future directions we&rsquo;re exploring, not open for enrolment yet. The courses available
+              today are the AI Program, Digital Marketing and our single-software courses.
             </p>
           </div>
         </div>
