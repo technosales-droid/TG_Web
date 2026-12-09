@@ -1,5 +1,6 @@
 import { LEARNING_PROJECTS_RESOURCES_ENABLED } from "@/lib/feature-flags";
 import { AI_PROGRAM_HREF, DM_PROGRAM_HREF } from "@/lib/program-routes";
+import { SOFTWARE_CATEGORIES, SOFTWARE_COURSES, softwareImage } from "@/data/software-courses";
 
 export interface NavLink {
   label: string;
@@ -35,6 +36,36 @@ export const SECONDARY_PROGRAMS: ProgramLink[] = [
     eyebrow: "Digital Marketing",
   },
 ];
+
+export interface MenuCourse {
+  label: string;
+  href: string;
+  /** e.g. "7 Months". */
+  meta: string;
+  image: string;
+  alt: string;
+}
+
+export interface MenuGroup {
+  title: string;
+  /** The Programs page filtered to this group. */
+  href: string;
+  courses: MenuCourse[];
+}
+
+// The single-software courses, grouped as on the Programs page: the Programs menu and the mobile menu list them,
+// and the footer links each group. Built from software-courses.ts, so a new course appears here by itself.
+export const SOFTWARE_MENU_GROUPS: MenuGroup[] = SOFTWARE_CATEGORIES.map((cat) => ({
+  title: cat.name,
+  href: `/programs?category=${cat.slug}`,
+  courses: SOFTWARE_COURSES.filter((c) => c.categorySlug === cat.slug).map((c) => ({
+    label: c.title,
+    href: `/programs/${c.slug}`,
+    meta: c.duration,
+    image: softwareImage(c).src,
+    alt: softwareImage(c).alt,
+  })),
+}));
 
 export const LEARNING_LINKS: NavLink[] = LEARNING_PROJECTS_RESOURCES_ENABLED
   ? [

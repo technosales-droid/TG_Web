@@ -741,3 +741,29 @@ export function softwareSeo(c: SoftwareCourse): { title: string; description: st
     description: `${c.title} course in Nashik: ${c.duration.toLowerCase()}, ${c.sessions}, ${c.projectsLabel}. ${c.subtitle}. Online or offline at Techno Gurukul.`,
   };
 }
+
+// Each course's cover photo: the photo from the cover of its own brochure (the brochure text and its printed fee are
+// not part of the file), cropped to 16:9 and saved as /public/courses/<slug without "-course-nashik">.jpg.
+const IMAGE_ALT: Record<string, string> = {
+  "adobe-photoshop-course-nashik": "A fog-covered castle on a hill beneath a cloudy sky",
+  "adobe-illustrator-course-nashik": "A bold vector illustration of a toucan on a branch against a dark blue background",
+  "adobe-premiere-pro-course-nashik": "A camera operator silhouetted against bright, colourful beams of light",
+  "adobe-after-effects-course-nashik": "A silhouetted figure standing inside a glowing, colourful digital light tunnel",
+  "davinci-resolve-course-nashik": "A camera operator seen from behind, seated in front of blue stage lights",
+  "autodesk-maya-course-nashik": "A dark, detailed 3D-rendered human head with glowing red highlights",
+  "blender-course-nashik": "A low-poly 3D camp scene with an orange tent and a campfire at dusk",
+  "substance-3d-painter-course-nashik": "Glossy red discs and a rough stone, showing detailed 3D material textures",
+  "marmoset-toolbag-course-nashik": "A white studio set with a softbox light, as used to light and present 3D work",
+  "unity-game-development-course-nashik": "A walled medieval town with autumn trees, seen from above in a real-time game engine",
+  "unreal-engine-game-development-course-nashik": "A white robot character aiming a weapon inside a stone-arch game level",
+  "unity-cinematics-and-environments-course-nashik": "A cinematic game scene of a soldier running across a field as explosions go off",
+  "unreal-cinematics-and-environments-course-nashik": "A lush, forested mountain landscape rendered in a real-time engine",
+};
+
+export const softwareImage = (c: SoftwareCourse): { src: string; alt: string } => ({
+  src: `/courses/${c.slug.replace(/-course-nashik$/, "")}.jpg`,
+  alt: IMAGE_ALT[c.slug] ?? c.title,
+});
+
+/** The category's display name for a course ("Design & Video"). */
+export const softwareCategoryName = (c: SoftwareCourse) => SOFTWARE_CATEGORIES.find((k) => k.slug === c.categorySlug)?.name ?? "";

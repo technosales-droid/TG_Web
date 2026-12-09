@@ -1,0 +1,7 @@
+// ARCHIVED 2026-12-10 (not compiled; stored as .txt on purpose). Part of the paused Game Development program; see README.md.
+
+  [GD_PROGRAM_SLUG]: {
+    title: "Game Development Course in Nashik | Techno Gurukul",
+    description:
+      "A practical, offline Game Development course in Nashik covering game design, 2D/3D art, animation, Unity, Unreal Engine and programming through projects.",
+  },

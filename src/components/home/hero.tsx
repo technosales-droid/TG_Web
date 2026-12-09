@@ -54,7 +54,7 @@ export function Hero() {
 
             <p className="mt-4 max-w-xl text-base leading-normal text-white/80 sm:mt-6 sm:leading-relaxed sm:text-lg">
               A Nashik-based institute for practical, hands-on learning, led by our Complete Applied AI Program
-              and complemented by Digital Marketing and Game Development training.
+              and complemented by Digital Marketing and software courses in design, video, 3D and game engines.
             </p>
 
             <div className="mt-6 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">

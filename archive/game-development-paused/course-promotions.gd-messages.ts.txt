@@ -1,0 +1,6 @@
+// ARCHIVED 2026-12-10 (not compiled; stored as .txt on purpose). Part of the paused Game Development program; see README.md.
+
+  [GD_PROGRAM_SLUG]: [
+    { headline: "Ever wanted to make your own game?", description: "Start with small exercises and work up to a capstone game project.", ctaLabel: "Explore Game Development" },
+    { headline: "From first idea to finished game.", description: "Design, program, animate, test and publish, all in one program.", ctaLabel: "Explore Game Development" },
+  ],

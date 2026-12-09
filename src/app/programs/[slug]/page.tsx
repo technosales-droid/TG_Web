@@ -10,7 +10,7 @@ import { BUSINESS, ORG_ID, PROGRAM_FACTS } from "@/data/business-facts";
 import { SITE_URL } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
-import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG, GD_PROGRAM_SLUG } from "@/lib/program-routes";
+import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG } from "@/lib/program-routes";
 import { PROGRAM_FAQS } from "@/data/program-faqs";
 import { getSoftwareCourse, softwareSeo } from "@/data/software-courses";
 
@@ -35,11 +35,6 @@ const SEO_COPY: Record<string, { title: string; description: string }> = {
     title: "Digital Marketing Course in Nashik | Techno Gurukul",
     description:
       "A practical, offline Digital Marketing course in Nashik covering SEO, Google Ads, Meta Ads, social media, content and analytics through hands-on projects.",
-  },
-  [GD_PROGRAM_SLUG]: {
-    title: "Game Development Course in Nashik | Techno Gurukul",
-    description:
-      "A practical, offline Game Development course in Nashik covering game design, 2D/3D art, animation, Unity, Unreal Engine and programming through projects.",
   },
 };
 

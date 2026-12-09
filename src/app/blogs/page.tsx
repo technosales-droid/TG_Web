@@ -9,7 +9,7 @@ import { BlogsLibrary } from "@/components/blogs/blogs-library";
 import { getBlogPosts, getLatestBlogPosts, toBlogCard } from "@/data/blogs";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Blog | Digital Marketing & Game Development | Techno Gurukul",
+  title: "Blog | AI, Digital Marketing & Game Development | Techno Gurukul",
   description:
     "Practical articles on digital marketing, game development, game design, education and careers from Techno Gurukul: explainers, comparisons and career insight.",
   path: "/blogs",

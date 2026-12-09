@@ -11,7 +11,7 @@ import { ResourcesLibrary } from "@/components/learning/resources/resources-libr
 export const metadata: Metadata = buildMetadata({
   title: "Learning Resources | Techno Gurukul",
   description:
-    "Free guides, references, templates and practice material supporting practical Digital Marketing and Game Development learning at Techno Gurukul in Nashik.",
+    "Free guides, references, templates and practice material supporting practical learning at Techno Gurukul in Nashik.",
   path: "/learning/resources",
 });
 

@@ -8,7 +8,7 @@
 // the AI Program are hand-written below, since both are modelled as a Program (not a Course) in
 // catalogue.ts.
 import { AI_PROGRAM_HREF, AI_PROGRAM_SLUG, DM_PROGRAM_HREF, DM_PROGRAM_SLUG } from "@/lib/program-routes";
-import { SOFTWARE_CATEGORIES, SOFTWARE_COURSES, type SoftwareCourse } from "./software-courses";
+import { SOFTWARE_CATEGORIES, SOFTWARE_COURSES, softwareImage, type SoftwareCourse } from "./software-courses";
 
 export interface OfferingImage {
   src: string | null;
@@ -75,8 +75,7 @@ const AI_PROGRAM_OFFERING: Offering = {
   flagship: true,
 };
 
-// A single-software course as a catalogue card (see software-courses.ts). No course photo exists yet, so the card
-// uses its category's icon + gradient, the same honest fallback other imageless programs get.
+// A single-software course as a catalogue card (see software-courses.ts).
 const softwareOffering = (c: SoftwareCourse): Offering => ({
   id: c.slug,
   slug: c.slug,
@@ -89,7 +88,7 @@ const softwareOffering = (c: SoftwareCourse): Offering => ({
   tags: c.tags,
   tools: c.tools,
   href: `/programs/${c.slug}`,
-  image: { src: null, alt: "" },
+  image: softwareImage(c),
   status: "active",
 });
 

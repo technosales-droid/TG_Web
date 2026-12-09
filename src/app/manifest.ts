@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Techno Gurukul",
     short_name: "Techno Gurukul",
-    description: "A Nashik-based learning institute offering practical Digital Marketing and Game Development training.",
+    description: "A Nashik-based learning institute offering practical AI, Digital Marketing, design, video, 3D and game-engine training.",
     start_url: "/",
     display: "standalone",
     background_color: "#f6f3ec",

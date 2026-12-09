@@ -4,7 +4,7 @@ import { ArrowRight, Check, Layers, Star } from "lucide-react";
 import { Media } from "./media";
 import { COURSE_DETAILS, relatedOf, type CourseDetail } from "@/data/course-details";
 import { FACULTY } from "@/data/institute";
-import { PROGRAM_FACTS, structureFact } from "@/data/business-facts";
+import { BUSINESS, FEES_CALL_HREF, PROGRAM_FACTS, structureFact } from "@/data/business-facts";
 import { PROGRAM_FAQS } from "@/data/program-faqs";
 import { CurriculumAccordion, ExpandableText } from "./course-client";
 import { INCLUDE_ICON } from "./include-icon";
@@ -42,7 +42,7 @@ const instructorOf = (c: CourseDetail) => (c.instructor ? FACULTY.find((f) => f.
 function KeyFactsTable({ slug }: { slug: string }) {
   const f = PROGRAM_FACTS[slug];
   if (!f) return null;
-  const rows: [string, string][] = [
+  const rows: [string, React.ReactNode][] = [
     ...(f.duration ? ([["Duration", f.duration]] as [string, string][]) : []),
     ["Mode", f.mode],
     ["Location", f.location],
@@ -50,7 +50,9 @@ function KeyFactsTable({ slug }: { slug: string }) {
     structureFact(f),
     ["Projects", f.projectsLabel.charAt(0).toUpperCase() + f.projectsLabel.slice(1)],
     ...(f.learningTracks ? ([["Learning tracks", f.learningTracks.join(" & ")]] as [string, string][]) : []),
-    ...(f.fee ? ([["Fee", f.fee]] as [string, string][]) : []),
+    f.fee
+      ? ["Fee", f.fee]
+      : ["Fees", <a key="fees" href={FEES_CALL_HREF} className={`font-semibold text-primary underline underline-offset-2 ${FOCUS}`}>Call {BUSINESS.telephone}</a>],
     ...(f.nextBatch ? ([["Next batch", f.nextBatch]] as [string, string][]) : []),
     ...(f.timings ? ([["Timings", f.timings]] as [string, string][]) : []),
     ...(f.eligibility ? ([["Eligibility", f.eligibility]] as [string, string][]) : []),

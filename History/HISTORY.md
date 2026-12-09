@@ -2,7 +2,7 @@
 
 Purpose: a fresh chat reads this first and knows what the project is, what exists, what does not, and where work stopped.
 Legend: **[V]** = verified by me in the repo/files this session. **[D]** = taken from docs/memory/commit messages, not re-verified.
-Last updated: 2026-12-09 (end of prompt 1: 13 software courses added; the History folder was created in this same session).
+Last updated: 2026-12-10 (end of prompt 2: site-wide audit, course images, nav/footer/home/hero/popup, call-for-fees, Game Development archive).
 
 ---
 
@@ -50,7 +50,7 @@ enrolment; it collects enquiries and brochure-download leads into a Google Sheet
 - `lib/program-routes.ts`: slugs for AI (`ai-course-nashik`), DM (`digital-marketing-course-nashik`), GD (`game-development-course-nashik`).
 - Tests: only `src/lib/__tests__/analytics-consent.test.ts` and `components/promotions/rotation.check.ts`. No course/brochure tests.
 
-## 4. State snapshot before the 2026-12-09 course expansion **[V]**
+## 4. State snapshot BEFORE the 2026-12-09 course expansion (historical; section 4b/4c are current) **[V]**
 
 Live courses: **AI Program** (flagship), **Digital Marketing** (offline, Nashik, 3-3.5 months), both with gated brochures (`brochure-ai-program.pdf`, `brochure-digital-marketing.pdf`).
 **Game Development Professional Program is paused** (commit d6ae562, 2026-11-26): removed from `programs.ts`, `ACTIVE_PROGRAMS`, `BROCHURE_CONTENT`, nav, homepage, popup; `/programs/game-development-course-nashik`
@@ -74,6 +74,17 @@ Slugs are `<name>-course-nashik` (e.g. `adobe-after-effects-course-nashik`). The
 - Access form: `presetLabel` shows the exact course name in the fixed "Course" field while the value sent stays "Courses" (the server rejects any interest not in `INTERESTS`).
 - Also changed: homepage Available Courses copy + "Browse all programs" link; Coming-soon "3D Design & Animation" tile removed (now contradicted); Programs page title/description; llms.txt intro + facts rows; sitemap date; "More programs" block on course pages capped at 6 + "View all programs"; course header meta says "10 levels" (uses the unit label).
 - **Not done / deliberately untouched:** popup (still promotes only AI + DM, `PROMOTABLE_IDS`), Programs hero rotation (`ACTIVE_PROGRAMS` = AI, DM), top-nav tiles, FAQs/FAQPage schema for the new courses, course photos (cards use category icon + gradient), contact-form interest list, pre-existing stale copy that still says "Digital Marketing and Game Development" (home meta, hero.tsx line ~57, contact meta, manifest, learning/resources meta) from before the Game pause.
+
+## 4c. Audit + image pass, 2026-12-10 **[V]** (tsc, lint, build pass; 100+ assertions on a local prod server; NOT visually inspected)
+
+- **Course images:** `public/courses/<name>.jpg` (13 files, 1280x720, 44-262 KB). Each is the photo from the cover of that course's own brochure (NOT the whole cover: the covers print "From Rs X, Interest-free EMI"), cropped to 16:9; portrait photos (Maya, Substance, Marmoset) use a blurred extension, After Effects/DaVinci are plain crops, the Unreal Engine crop avoids on-screen debug text. Alt text per image in `software-courses.ts` (`softwareImage()`). AI and Digital Marketing keep their own images. Provenance: the brochures credit "Images: Unsplash" but several cover photos look like game/engine stills; ownership/licence was not verified.
+- **Shown now:** course page hero + sidebar card + OG/Twitter image (via heroImage), catalogue cards, Programs hero rotation (`ACTIVE_PROGRAMS` now = AI, DM + 13), Programs mega-menu (AI + DM tiles on the left, 3 category columns with 44 px thumbnails and duration), mobile menu (grouped lists), footer ("Programs" group: AI, DM, the 3 category links), homepage "Software Courses" section (`components/home/software-courses.tsx`, 3 groups of image cards), 45 s popup (now rotates through ALL 15 courses, 2 generated truthful messages per software course; image + brochure button).
+- **Fees:** never shown. Every course page has "To know the fees, call +91 73871 52953" (sidebar card, a "Fees: Call ..." key-facts row, an FAQ answer, llms.txt line). Number = `BUSINESS.telephone` (the human counsellor line, the same as the Call button); helpers `FEES_CALL_TEXT` / `FEES_CALL_HREF` in `business-facts.ts`. The WhatsApp number is a chatbot and is not used for this.
+- **FAQs + FAQPage schema** now exist for all 13 software courses (online/offline, duration, what you build, what you need, fee = call) and a fee question for AI and DM.
+- **Metadata/copy fixed:** home title/description/hero line, Programs page, contact, manifest, learning/resources, blogs title, Organization schema description, contact form interest "Software Courses" added.
+- **Game Development cleanup:** the old combined program and its 6 studios were unreachable code; moved to `archive/game-development-paused/` (as `.txt`, with a restore README), along with its brochure PDF. Blog links and CTAs that pointed at the paused program now go to `/programs?category=game-engines-and-cinematics` (`GAME_COURSES_HREF`), and sentences that described the old program (AI-in-games, team projects, capstone, both engines in one course) were reworded. `/programs/game-development-course-nashik` 307-redirects to that category. `GD_PROGRAM_SLUG/HREF` remain only for that redirect and the legacy catalogue chain.
+- **Archived/unused:** `archive/unused-assets/` (hero-video.mp4, programs-game-development.mp4, programs-gamedesign-studio.mp4 [git-ignored], programs-3d-animation.jpg, programs-ai-ml.jpg), `archive/proposed-courses.ts.txt`. `tsconfig.json` excludes `archive/`.
+- **Deliberately left:** legacy catalogue chain (`catalogue.ts`, `course-catalogue.ts`, `future-catalogue.ts`: still read by the switched-off Projects/Resources validation and by DM curriculum), the `access-test-*` fixtures (docs say delete before launch), demo testimonials (hidden), the 6 game-themed blog articles and their `course-tg-*` images (still used by the blog), the six "coming soon" teasers.
 
 ## 5. Knowledge base for new courses (`F:\Technorep\TechnoGurukul\TG Knowledge Base`) **[V]**
 
@@ -101,14 +112,15 @@ Slugs are `<name>-course-nashik` (e.g. `adobe-after-effects-course-nashik`). The
 `docs/remaining-work-report.md` = 2026-09-25 (stale on programs: pre-dates AI Program and the Game pause). `docs/cpanel-deployment.md`, `backend-requirements.md`, `google-sheets-setup.md` not re-read in full.
 
 ## 8. Where we left off
-Prompt 1 (2026-12-09) finished: 13 software courses live in code, brochures gated, History/ created. Committed and pushed to `origin main` (hash in CHANGELOG).
-Not visually inspected (no browser tools by rule): course page, card, filters on phone/desktop widths; the brochure dialog showing the course name. HawkScan could not be run (no `hawk` CLI, no API key, no `stackhawk.yml`).
+Prompt 2 (2026-12-10) finished and pushed: audit, images, navigation/home/hero/popup/footer, call-for-fees line, metadata, Game Development archive. Hash in CHANGELOG.
+NOT visually inspected (no browser tools by rule): the mega-menu layout (4 columns inside `w-[min(64rem,...)]`), mobile menu length, homepage section spacing, popup with the new 16:9 images, crops of the 13 images on each card size, blurred-extension look on Maya/Substance/Marmoset. Please look at desktop + phone before announcing. HawkScan still cannot run (no `hawk`, no API key, no `stackhawk.yml`).
 
 ## 9. Open questions (for the owner)
-1. **Show a "from Rs X" price on course pages?** Currently no price anywhere public; brochures carry fees. Data is in the brochures/final dashboard; adding it means `PROGRAM_FACTS.fee` (note JSON-LD `offers.price` expects a number).
-2. **Which pricing file is current?** The "Updated" xlsx in the parent folder disagrees with brochures/docs/final xlsx (durations and prices). Delete or replace it so nobody quotes it.
-3. **Brochure/doc inconsistency:** After Effects level lecture counts sum to 33 but the course is 32 lectures; the site therefore shows no per-level counts. Docs say Offline lectures are "in person"; brochures say lectures are live online (from the institute or home). The site follows the brochures.
-4. Do the software courses join the homepage cards, top-nav tiles, 45 s popup and Programs hero? Course photos or brochure-cover images for the cards?
-5. Certificate wording and instructors are not in any source, so not shown.
-6. Stale "Game Development" copy listed in 4b still needs a decision (the Game pause is from 2026-11-26).
-7. Hosting: 13 PDFs (~40 MB) were added to the git repo; fine for GitHub/Vercel, check cPanel upload limits.
+1. Confirm you are happy to use the brochure cover photos (some look like game/engine stills); swap any with your own.
+2. Show a price at all? Currently only "call +91 73871 52953". (Fees are in the gated brochures.)
+3. Which pricing file is current? The "Updated" xlsx in the parent folder disagrees with brochures/docs/final xlsx; delete it.
+4. Brochure/doc inconsistency: After Effects level counts sum to 33 vs 32 lectures (site shows no per-level counts); docs say Offline lectures are in person, brochures say live online. Site follows the brochures.
+5. Certificate wording, instructors, batch dates: not in any source, not shown.
+6. Still-open from docs/remaining-work-report.md (2026-09-25, stale): legal placeholders, comments backend, real faculty/testimonials, test fixtures, Vercel test site indexing.
+7. Hosting: ~40 MB of brochure PDFs + 13 images added; check cPanel upload limits. `/hero` folder in `public/` is now empty.
+8. The six "coming soon" teasers and the 6 game blog articles: keep or retire?

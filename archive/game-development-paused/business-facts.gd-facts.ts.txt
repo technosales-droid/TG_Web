@@ -1,0 +1,20 @@
+// ARCHIVED 2026-12-10 (not compiled; stored as .txt on purpose). Part of the paused Game Development program; see README.md.
+
+// Entry for PROGRAM_FACTS in src/data/business-facts.ts:
+  [GD_PROGRAM_SLUG]: {
+    duration: null,
+    durationIso: null,
+    mode: "Offline / In-Person",
+    location: "Nashik, Maharashtra",
+    moduleCount: 7,
+    topicCount: 66,
+    projectsLabel: "5 projects",
+    learningTracks: ["Unity", "Unreal Engine"],
+    fee: null,
+    nextBatch: null,
+    timings: null,
+    eligibility: null,
+    certificate: null,
+    demoClassAvailable: null,
+    emi: null,
+  },

@@ -1,0 +1,102 @@
+// ARCHIVED 2026-12-10 from src/data/course-details.ts (not compiled; stored as .txt on purpose).
+// The old combined "Game Development Professional Program" and its six studio courses are not on the site: the Game
+// Development program was paused on 2026-11-26 and replaced by the single-software courses (Unity / Unreal game
+// development and cinematics). See README.md in this folder for how to restore.
+
+// Entry for the OVERRIDES map, key [GD_PROGRAM_SLUG]:
+  [GD_PROGRAM_SLUG]: {
+    programTagline: "Build Games. Learn the Technology. Create Your Portfolio.",
+    seoH1: "Game Development Course in Nashik",
+    answerSummary:
+      `Techno Gurukul's Game Development Course in Nashik is an offline, project-based program covering game design, 2D and 3D art, animation, programming, and both Unity and Unreal Engine, across 7 modules and 66 topics. Students build ${PROGRAM_FACTS[GD_PROGRAM_SLUG].projectsLabel}, from concept art through a full gameplay and programming project, at its institute in Tilak Wadi, Nashik.`,
+    programPhilosophy:
+      "The program moves students through the full game development journey: from idea and artwork, through 2D and 3D assets and animation, into game engines, programming and game systems, and finally into optimisation, testing and a complete, presentable project.",
+    learningOutcomes: [
+      "Game Design",
+      "Game Art (2D & 3D)",
+      "Game Assets & Animation",
+      "UI/UX for Games",
+      "Game Engines (Unity & Unreal Engine)",
+      "Programming & Visual Scripting",
+      "Game Physics & AI",
+      "Multiplayer & Networking Foundations",
+      "Game Optimisation, Testing & Publishing",
+      "Team Projects & Portfolio Development",
+    ],
+    curriculum: GD_CURRICULUM,
+    curriculumUnitLabel: "Semester",
+    includes: [
+      { label: "A capstone game project", icon: "projects" },
+      { label: "Exposure to industry-standard game development tools", icon: "tools" },
+    ],
+    practicalLearningStages: [
+      { title: "Understand", text: "Learn the concepts behind game design, art, engines and programming before building with them." },
+      { title: "Practise", text: "Work through guided exercises in art, animation, engines and code to turn concepts into skills." },
+      { title: "Build", text: "Apply those skills across individual assignments, group projects and full game builds." },
+      { title: "Show", text: "Bring assets, animation, engine work and code together into playable, presentable projects." },
+      { title: "Prepare", text: "Build the practical confidence and portfolio needed for the next step, whether that's further learning or a career." },
+    ],
+    specializationPaths: [
+      {
+        name: "Unreal Path",
+        tagline: "Go deeper on cinematic-quality visuals and high-performance C++ systems.",
+        stack: ["Unreal Engine", "Blueprint", "C++"],
+      },
+      {
+        name: "Unity Path",
+        tagline: "Go deeper on fast iteration, cross-platform builds and approachable C# scripting.",
+        stack: ["Unity Engine", "Visual Scripting", "C#"],
+      },
+    ],
+    toolsByCategory: [
+      { category: "Game Engines", items: ["Unity", "Unreal Engine"] },
+      { category: "Programming", items: ["C#", "C++"] },
+      { category: "Visual Scripting", items: ["Unity Visual Scripting", "Unreal Blueprint"] },
+      { category: "3D & Art", items: ["Maya", "Blender", "Mudbox", "ZBrush"] },
+      { category: "2D & Creative", items: ["Adobe Photoshop", "Adobe Illustrator", "Adobe Animate"] },
+      { category: "Post-Production & VFX", items: ["After Effects", "DaVinci Resolve", "PFTrack"] },
+      { category: "Collaboration", items: ["GitHub"] },
+      { category: "AI", items: ["Generative AI", "AI-assisted asset creation", "AI-assisted game workflows"] },
+    ],
+    projectTracks: [
+      {
+        title: "Project 1: Game Concept & Artwork",
+        points: ["Game idea", "Concept", "Artwork direction", "Rough assets", "Characters", "Environments", "Rough levels"],
+      },
+      {
+        title: "Project 2: 2D Game Project",
+        points: ["2D assets", "UI", "Backgrounds", "Animation", "Game scenes", "Unity / Unreal"],
+      },
+      {
+        title: "Project 3: 3D Game Project",
+        points: ["3D assets", "Textures", "Environments", "Animation", "Cinematic elements", "Prefabs", "Unity / Unreal"],
+      },
+      {
+        title: "Project 4: Gameplay & Programming Project",
+        points: ["Game logic", "Programming", "Visual scripting", "Physics", "AI", "Gameplay systems"],
+      },
+      {
+        title: "Project 5: Advanced Game Project",
+        points: ["Scalable game structure", "GitHub / team workflow", "Cross-platform concepts", "Optimisation", "Testing", "Debugging", "Networking foundations"],
+      },
+    ],
+    careerDirections: [
+      "Game Designer",
+      "Game Developer",
+      "Unity Developer",
+      "Unreal Developer",
+      "Gameplay Programmer",
+      "Game Artist",
+      "2D Game Artist",
+      "3D Game Artist",
+      "Game UI/UX Designer",
+      "Technical Artist",
+      "Game Animator",
+      "VFX Artist for Games",
+      "Level Designer",
+      "Junior Game Programmer",
+      "Game QA / Testing",
+    ],
+    portfolioNote:
+      "By the end of the program, a student can put together a portfolio spanning game concepts and artwork, 2D and 3D assets and animation, engine-built playable levels, programmed gameplay systems and a larger, team-built project: real, presentable evidence of what they can build, not just what they have studied.",
+  },

@@ -1,5 +1,21 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 2: audit, course images, navigation, popup, no-price call line, Game Development archive
+
+**Prompt (summary):** Find relevant images for each new course (leave AI and Digital Marketing), use the brochure covers; do a whole-website audit (navigation hover-down, metadata, everything not yet updated); update the 45 s popup, cards/icons, stale Digital Marketing/Game Development copy; stash whatever is not needed off the site; no prices anywhere, instead "to know the fees, call" + the number already in contacts.
+
+**Done:** see HISTORY.md section 4c (the full list). Highlights: 13 cover images from the brochures' own cover photos (full covers could not be used: they print the fee); images on pages/cards/hero/menu/home/popup/OG; Programs mega-menu, mobile menu and footer list all courses; homepage Software Courses section; popup rotates all 15 courses; call-for-fees on every course page + FAQ + llms.txt; FAQs/FAQPage for the 13; metadata and copy fixes; paused Game Development code, its brochure, unused videos/images and an unused catalogue file moved to `archive/` (restore README); blog links/sentences repointed to the live Unity/Unreal courses; redirect updated.
+
+**Files:** new public/courses/*.jpg (13), src/components/home/software-courses.tsx, archive/** (README + 15 files); changed software-courses, programs, active-programs, course-details (GD blocks removed), business-facts, course-promotions, program-faqs, program-routes, nav-data, programs-menu, mobile-nav, footer-data, course-hero, course-sections, popup, home page/hero/available-courses/programs-preview, contact/manifest/blogs/learning metadata, schema.ts, blog-article.ts, blog-content/{game,learning}.ts, llms.txt route, next.config.ts, tsconfig.json, .gitignore, programs/[slug]/page.tsx.
+
+**Verified:** `tsc` clean; `eslint` clean; `next build` OK (66 pages). Local `next start` (webhook disabled): all 15 course pages 200, no price words (strict regex), call link `tel:+917387152953` + key-facts row + FAQPage (>=4 Q) on every one, no `price` in JSON-LD, og:image = the course image for all 13, each image 200 `image/jpeg` and via `/_next/image`; home has all 13 links and the new section, no stale text; nav/mobile/footer chrome links all 13 + the 3 category URLs on every page; `/programs?category=...` 200 and "Showing 15 of 15"; old GD URL 307 to the category; blog article links updated; removed assets 404 and kept ones 200; sitemap and llms.txt list all 15, llms has the fee line; brochure gate re-tested for all 15 (401 anon, exact PDF with session, old GD brochure 404). (One assertion in my script was wrong, not the site: it matched "game-development-course-nashik" inside "unity-game-development-...".)
+
+**NOT verified:** anything visual (see HISTORY section 8); popup timing/rotation in a browser; real lead rows in the Sheet; HawkScan (no `hawk`, no API key, no config); image licence/provenance.
+
+**Open/next:** HISTORY section 9.
+
+**Commit:** the commit containing this entry, pushed to `origin main`.
+
 ## 2026-12-09, prompt 1: add the 13 single-software courses
 
 **Prompt (summary):** Add Adobe After Effects, Illustrator, Premiere Pro, Maya, Blender, DaVinci Resolve, Marmoset Toolbag, Photoshop, Substance Painter, Unity Cinematics, Unreal Cinematics, Unity Game Development, Unreal Game Development from `F:\Technorep\TechnoGurukul\TG Knowledge Base`. Put the brochures into private content behind the access gate, use the Final folder (only the first 13 of the 58-59 docs; no bundles/masters), keep the site to bare-minimum informative content (no full syllabus, no EMI/pricing dump), use the history protocol.

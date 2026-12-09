@@ -8,7 +8,7 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { SECONDARY_PROGRAMS, SIGNATURE_PROGRAM, type ProgramLink } from "@/components/navigation/nav-data";
+import { SECONDARY_PROGRAMS, SIGNATURE_PROGRAM, SOFTWARE_MENU_GROUPS, type MenuCourse, type ProgramLink } from "@/components/navigation/nav-data";
 
 function Tile({
   program,
@@ -68,6 +68,24 @@ function Tile({
   );
 }
 
+function CourseLink({ course }: { course: MenuCourse }) {
+  return (
+    <NavigationMenuLink
+      render={<Link href={course.href} />}
+      closeOnClick
+      className="group/item flex-row items-center gap-3 rounded-xl p-1.5"
+    >
+      <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
+        <Image src={course.image} alt="" fill sizes="44px" className="object-cover transition-transform duration-500 motion-safe:group-hover/item:scale-110" />
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-medium text-foreground">{course.label}</span>
+        <span className="block text-xs text-muted-foreground">{course.meta}</span>
+      </span>
+    </NavigationMenuLink>
+  );
+}
+
 export function ProgramsMenu() {
   return (
     <NavigationMenuItem>
@@ -89,10 +107,30 @@ export function ProgramsMenu() {
             </NavigationMenuLink>
           </div>
 
-          <div className="grid grid-cols-3 grid-rows-2 gap-3">
-            <Tile program={SIGNATURE_PROGRAM} flagship className="col-span-2 row-span-2 h-full" />
-            {SECONDARY_PROGRAMS.map((program) => (
-              <Tile key={program.href} program={program} className="h-[9.125rem]" />
+          <div className="grid grid-cols-[minmax(0,1.15fr)_repeat(3,minmax(0,1fr))] gap-x-5">
+            <div className="grid content-start gap-3">
+              <Tile program={SIGNATURE_PROGRAM} flagship className="h-[10.25rem]" />
+              {SECONDARY_PROGRAMS.map((program) => (
+                <Tile key={program.href} program={program} className="h-[7.5rem]" />
+              ))}
+            </div>
+            {SOFTWARE_MENU_GROUPS.map((group) => (
+              <div key={group.title} className="min-w-0">
+                <NavigationMenuLink
+                  render={<Link href={group.href} />}
+                  closeOnClick
+                  className="mb-1 w-auto px-1.5 py-1 text-xs font-semibold tracking-widest text-primary uppercase"
+                >
+                  {group.title}
+                </NavigationMenuLink>
+                <ul className="grid gap-0.5">
+                  {group.courses.map((course) => (
+                    <li key={course.href}>
+                      <CourseLink course={course} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>

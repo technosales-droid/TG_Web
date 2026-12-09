@@ -8,7 +8,7 @@ import { ContactHero } from "@/components/contact/contact-hero";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Techno Gurukul | Nashik, Maharashtra",
   description:
-    "Get in touch with Techno Gurukul in Nashik about our Digital Marketing and Game Development courses, admissions or questions. Call, WhatsApp or enquire.",
+    "Get in touch with Techno Gurukul in Nashik about our AI, Digital Marketing and software courses, admissions or questions. Call, WhatsApp or enquire.",
   path: "/contact",
 });
 

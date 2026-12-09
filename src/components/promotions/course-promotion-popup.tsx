@@ -12,14 +12,12 @@ import { COURSE_PROMOTIONS, type PromotionMessage } from "@/data/course-promotio
 import { cn } from "cn";
 import { useBrochureDownload } from "./brochure-download";
 import { pickNext } from "./rotation";
-import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG } from "@/lib/program-routes";
 
 const DELAY_S = 45;
 const STORAGE_KEY = "tg-course-promo";
-// Only courses actually open for enrolment are promoted. (Game Development is TEMPORARILY absent here too --
-// it's paused, not permanently gone; see active-programs.ts and this file's other comment below.)
-const PROMOTABLE_IDS = [AI_PROGRAM_SLUG, DM_PROGRAM_SLUG];
-const IDS = COURSE_PROMOTIONS.filter((p) => PROMOTABLE_IDS.includes(p.courseId)).map((p) => p.courseId);
+// Every course in the catalogue is promoted (COURSE_PROMOTIONS is built from the courses that exist, so a course that
+// is not offered can never appear here): the AI Program, Digital Marketing and the single-software courses.
+const IDS = COURSE_PROMOTIONS.map((p) => p.courseId);
 // At most one popup per browser session, so a visitor is never interrupted twice in one visit.
 const SESSION_SHOWN_KEY = "tg-course-promo-shown-session";
 
@@ -61,7 +59,7 @@ function isBusy() {
 
 /**
  * One global promotion modal (native <dialog>: dims and inerts the page, locks scroll, traps focus), for the
- * courses currently open for enrolment (AI Program, Digital Marketing). After 45 seconds of active browsing
+ * courses currently open for enrolment (every course in the catalogue). After 45 seconds of active browsing
  * (tab visible) it promotes one of them; which one rotates across visits (data/promotions/rotation.ts), but never
  * more than once in a single browser session, so a visitor is interrupted at most once per visit. It stays until
  * the visitor closes it (button or Escape), not on backdrop click.

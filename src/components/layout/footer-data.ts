@@ -1,4 +1,5 @@
-import { ABOUT_LINKS, LEARNING_LINKS, type NavLink } from "@/components/navigation/nav-data";
+import { ABOUT_LINKS, LEARNING_LINKS, SOFTWARE_MENU_GROUPS, type NavLink } from "@/components/navigation/nav-data";
+import { AI_PROGRAM_HREF, DM_PROGRAM_HREF } from "@/lib/program-routes";
 import { BUSINESS } from "@/data/business-facts";
 
 // Single source of truth for the global footer. Every value that is not yet verified is `null`;
@@ -23,6 +24,14 @@ export const footerNavigation: FooterGroup[] = [
       { label: "Blogs", href: "/blogs" },
       { label: "Learning", href: "/learning" },
       { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Programs",
+    links: [
+      { label: "AI Course", href: AI_PROGRAM_HREF },
+      { label: "Digital Marketing Course", href: DM_PROGRAM_HREF },
+      ...SOFTWARE_MENU_GROUPS.map((g) => ({ label: g.title, href: g.href })),
     ],
   },
   {

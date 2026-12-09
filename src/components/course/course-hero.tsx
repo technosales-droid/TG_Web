@@ -8,6 +8,7 @@ import { cn } from "cn";
 import { BrochureButton } from "@/components/course/brochure-button";
 import { buttonVariants } from "@/components/ui/button";
 import type { CourseDetail } from "@/data/course-details";
+import { BUSINESS, FEES_CALL_HREF } from "@/data/business-facts";
 import { FACULTY } from "@/data/institute";
 import { useAnyDialogOpen } from "@/lib/use-any-dialog-open";
 
@@ -119,6 +120,13 @@ export function CourseCard({ course: c }: { course: CourseDetail }) {
           <Link href="/contact" className="inline-flex h-12 w-full items-center justify-center border border-primary text-base font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Enquire Now</Link>
           <BrochureButton slug={c.slug} />
         </div>
+        {/* Fees are never published on the site: every course points to the counsellor's number. */}
+        <p className="mt-4 text-center text-sm text-foreground">
+          To know the fees, call{" "}
+          <a href={FEES_CALL_HREF} className="font-semibold whitespace-nowrap text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            {BUSINESS.telephone}
+          </a>
+        </p>
         {c.note && <p className="mt-3 text-center text-sm text-muted-foreground">{c.note}</p>}
       </div>
     </aside>

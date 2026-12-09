@@ -1,7 +1,7 @@
 import type { Block } from "@/data/blog-content/types";
 import type { BlogCategory } from "@/data/blogs";
 import { BLOG_FEEDBACK_ENABLED } from "@/lib/feature-flags";
-import { DM_PROGRAM_HREF, GD_PROGRAM_HREF } from "@/lib/program-routes";
+import { DM_PROGRAM_HREF, GAME_COURSES_HREF } from "@/lib/program-routes";
 
 export interface TocItem {
   id: string;
@@ -42,13 +42,13 @@ export const TAIL_TOC: TocItem[] = [
  * (set per-post isn't practical here; both programs are a safe, honest default since neither claim is false). */
 export const PROGRAM_FOR: Record<BlogCategory, { href: string; cta: string; question: string; topic: string }> = {
   "Game Development": {
-    href: GD_PROGRAM_HREF,
+    href: GAME_COURSES_HREF,
     cta: "Explore Game Development",
     question: "Want to learn game development by building real projects?",
     topic: "game development",
   },
   "Game Design": {
-    href: GD_PROGRAM_HREF,
+    href: GAME_COURSES_HREF,
     cta: "Explore Game Development",
     question: "Want to design games people enjoy playing?",
     topic: "game design",
@@ -72,7 +72,7 @@ export const PROGRAM_FOR: Record<BlogCategory, { href: string; cta: string; ques
     topic: "digital marketing or game development",
   },
   Technology: {
-    href: GD_PROGRAM_HREF,
+    href: GAME_COURSES_HREF,
     cta: "Explore Our Programs",
     question: "Want to turn this into a practical, job-ready skill?",
     topic: "digital marketing or game development",

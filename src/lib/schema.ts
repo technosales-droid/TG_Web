@@ -15,7 +15,7 @@ export function organizationSchema() {
     logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/logo.png` },
     image: `${SITE_URL}/brand/logo.png`,
     description:
-      "Techno Gurukul is a Nashik-based institute for practical, hands-on learning, offering a Complete Applied AI Program, a Digital Marketing course and a Game Development course, all taught offline.",
+      "Techno Gurukul is a Nashik-based institute for practical, hands-on learning, offering a Complete Applied AI Program, a Digital Marketing course and single-software courses in design, video, 3D art and game engines, taught in person and, for the software courses, also online.",
     telephone: BUSINESS.telephone,
     address: { "@type": "PostalAddress", ...BUSINESS.address },
     hasMap: BUSINESS.hasMap,

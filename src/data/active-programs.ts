@@ -8,7 +8,7 @@
 // same honest fallback the /programs catalogue cards already use for programs with no image.
 import { INTERESTS, type Interest } from "@/lib/access";
 import { AI_PROGRAM_HREF, DM_PROGRAM_HREF } from "@/lib/program-routes";
-import { SOFTWARE_COURSES } from "./software-courses";
+import { SOFTWARE_COURSES, softwareCategoryName, softwareImage } from "./software-courses";
 
 export interface ActiveProgram {
   category: string;
@@ -46,10 +46,20 @@ export const ACTIVE_PROGRAMS: ActiveProgram[] = [
     video: "/brand/programs-digital-marketing.mp4",
     alt: "A laptop showing a digital marketing strategy breakdown beside matching handwritten notes",
   },
-  // TEMPORARY: Game Development removed -- paused (admissions closed, brochure withdrawn). Removing it from
-  // this list is what disables its brochure (gated-content.ts's BROCHURE_CONTENT validates against this array),
-  // its homepage marquee card, its "I'm interested in" WhatsApp message, and activeProgramInterest() for it.
-  // Restore by putting this object back (see git history for this commit) with its href, image and video.
+  // The single-software courses (software-courses.ts) join the Programs hero rotation and the WhatsApp pre-fill text.
+  // The old combined "Game Development Professional Program" is archived, see archive/game-development-paused/.
+  ...SOFTWARE_COURSES.map(
+    (c): ActiveProgram => ({
+      category: softwareCategoryName(c),
+      title: c.title,
+      description: c.description,
+      outcome: c.subtitle,
+      href: `/programs/${c.slug}`,
+      image: softwareImage(c).src,
+      video: null,
+      alt: softwareImage(c).alt,
+    })
+  ),
 ];
 
 /** A course whose brochure can be downloaded: `name` is what the visitor sees ("Adobe After Effects"), `interest` is the

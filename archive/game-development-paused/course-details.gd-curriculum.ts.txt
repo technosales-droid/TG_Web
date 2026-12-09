@@ -1,0 +1,132 @@
+// ARCHIVED 2026-12-10 from src/data/course-details.ts (not compiled; stored as .txt on purpose).
+// The old combined "Game Development Professional Program" and its six studio courses are not on the site: the Game
+// Development program was paused on 2026-11-26 and replaced by the single-software courses (Unity / Unreal game
+// development and cinematics). See README.md in this folder for how to restore.
+
+// Game Development Professional Program: a 7-semester curriculum, adapted for Techno Gurukul from a reference
+// program's structure and depth (subject meaning and progression kept; wording cleaned up for grammar and to
+// remove that program's own branding, claims, fees and duration, none of which are used here).
+const gdSemester = (title: string, topics: string[], skillDevelopment: string): CourseModule => ({
+  title,
+  lessons: topics.map((t) => ({ title: t })),
+  summary: skillDevelopment,
+});
+
+// The six specialized Game Development studios' curricula: adapted from Techno Gurukul's own
+// "Techno-Gurukul-Game-Development-Programs" reference document (its Curriculum sections list a module title
+// followed by a comma-separated list of topics; split here into individual topic bullets, wording unchanged).
+const gdModule = (title: string, topics: string[]): CourseModule => ({
+  title,
+  lessons: topics.map((t) => ({ title: t })),
+});
+
+const GD_CURRICULUM: CourseModule[] = [
+  gdSemester(
+    "Working with Artworks",
+    [
+      "Working on the idea for the game",
+      "Assembling the idea into a game concept",
+      "Assembling different artwork references",
+      "Understanding the artwork style",
+      "Designing rough assets for the game",
+      "Understanding the importance of storyboarding",
+      "2D content development",
+      "Designing characters for the game",
+      "Environment & background study for games",
+      "Designing rough levels",
+    ],
+    "Students should understand the importance of artwork for game development, animation, VFX and the broader graphics industry. The module establishes the foundation for understanding how a game idea becomes visual content and a project concept."
+  ),
+  gdSemester(
+    "Exploring Graphics & User Interface",
+    [
+      "Understanding colour theory",
+      "2D asset creation pipeline",
+      "Creating assets in 2D software",
+      "Working with Adobe Photoshop",
+      "Understanding project flow in Photoshop",
+      "Understanding graphic art style",
+      "Working on 2D game background/UI assignments",
+      "Working with Adobe Illustrator",
+      "Designing complete 2D game art with Photoshop, Illustrator & Animate",
+      "Learning UI/UX concepts in detail",
+      "Group live project",
+    ],
+    "Students should develop strong graphic visualisation skills and understand how to create complete graphical assets and interfaces for game projects, with a focus on practical visual production rather than purely theoretical design."
+  ),
+  gdSemester(
+    "Mastering 2D Game Assets with Animation",
+    [
+      "Learning to match and compose 2D art & graphics in a scene",
+      "Working with industry-standard applications",
+      "Working with Adobe Animate/Spriter for game animations",
+      "Learning to render game assets & animation for a game engine",
+      "Understanding character sprite sheets for games & animation",
+      "Working with sprite sheets & creating animations for games",
+      "Scene and cinematic compositing",
+      "Working on 2D games with Unity & Unreal Engine",
+    ],
+    "Students should learn how game assets are used for games and animations and how those assets move through the development process into actual game projects, including live/project-based application."
+  ),
+  gdSemester(
+    "Mastering 3D Game Assets with Animatics",
+    [
+      "Learning to create, match & compose 3D assets & art",
+      "Working with industry-standard applications",
+      "Working with Maya/Blender & Mudbox/ZBrush",
+      "Creating assets for 3D games",
+      "Working on game textures & game background art",
+      "Creating cinematics for 3D games",
+      "Creating animation for 3D games",
+      "Learning to make prefabs",
+      "Assembling assets as a group",
+      "Scene and cinematic compositing",
+      "Working on 3D games with Unity & Unreal Engine",
+    ],
+    "Students should learn how to apply 2D and 3D skills to games and multimedia projects and create 3D assets for game development."
+  ),
+  gdSemester(
+    "Editing, Game Shaders & Generative AI",
+    [
+      "Post-production techniques for games",
+      "Learning to edit & compose scenes",
+      "Learning After Effects and DaVinci Resolve",
+      "PFTrack for camera tracking, rotoscopy & 3D tracking",
+      "Applying effects in game engines like Unity and Unreal Engine",
+      "Understanding generative AI for asset creation with AI chatbots",
+      "Working with shaders & particles",
+      "Learning to create complex shaders & particles for games",
+      "Live group project",
+    ],
+    "VFX skills should be developed as an important supporting skill for games and multimedia projects. The module connects post-production, effects, shaders, particles and modern AI-assisted asset workflows."
+  ),
+  gdSemester(
+    "Visual Scripting to Programming Games",
+    [
+      "Understanding visual scripting & game programming languages",
+      "Learning Unity Visual Scripting with C#",
+      "Learning Unreal Blueprint with C++",
+      "Coding advanced C++ & C# logic for high-end games",
+      "Learning to integrate 2D & 3D games using C# in Unity",
+      "Learning to integrate 2D & 3D games using C++ in Unreal Engine",
+      "Understanding game logic, physics, AI movement & networking",
+      "Understanding the pipeline to link cinematics & games",
+    ],
+    "The programming module covers the programming and scripting side of game development. Students develop the ability to work with C#, C++, Unity, Unreal Engine, visual scripting, game logic, physics, AI and networking concepts."
+  ),
+  gdSemester(
+    "Creating Scalable Games & Apps",
+    [
+      "Assembling created assets in the game engine",
+      "Learning to use GitHub and work in a team",
+      "Learning cross-platform basics",
+      "Developing playable games across genres such as platform, puzzle, shooter, racing, match-3, AI-based, social and others",
+      "Applying AI to enemy behaviour",
+      "Game level development & linking",
+      "Learning the basics of networking and a scalable project pipeline",
+      "Game performance optimisation",
+      "Game testing and debugging",
+    ],
+    "Students should develop the skills required to create playable games across different genres and understand the practical processes involved in problem solving, applying AI, networking concepts, optimisation, testing, debugging and collaborative development."
+  ),
+];

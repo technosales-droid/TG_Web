@@ -185,8 +185,8 @@ export function ProgramsFinalCta() {
               Choose a Skill. Build Something Real.
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
-              Explore practical programs in digital marketing, game development and game design
-             , built around learning by doing.
+              Explore practical programs in AI, digital marketing, design, video, 3D and game development, built
+              around learning by doing.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">

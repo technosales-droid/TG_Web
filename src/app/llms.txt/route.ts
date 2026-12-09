@@ -28,7 +28,7 @@ function programBlock(slug: string): string {
       `- ${structureFact(f)[0]}: ${structureFact(f)[1]}`,
       `- Projects: ${f.projectsLabel.charAt(0).toUpperCase() + f.projectsLabel.slice(1)}`,
       ...(f.learningTracks ? [`- Learning tracks: ${f.learningTracks.join(" & ")}`] : []),
-      ...(f.fee ? [`- Fee: ${f.fee}`] : []),
+      f.fee ? `- Fee: ${f.fee}` : `- Fees: not published online; call ${BUSINESS.telephone}`,
       ...(f.nextBatch ? [`- Next batch: ${f.nextBatch}`] : []),
       ...(f.timings ? [`- Timings: ${f.timings}`] : []),
       ...(f.eligibility ? [`- Eligibility: ${f.eligibility}`] : []),

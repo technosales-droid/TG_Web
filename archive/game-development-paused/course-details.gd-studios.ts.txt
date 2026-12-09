@@ -1,0 +1,200 @@
+// ARCHIVED 2026-12-10 from src/data/course-details.ts (not compiled; stored as .txt on purpose).
+// The old combined "Game Development Professional Program" and its six studio courses are not on the site: the Game
+// Development program was paused on 2026-11-26 and replaced by the single-software courses (Unity / Unreal game
+// development and cinematics). See README.md in this folder for how to restore.
+
+// Entries for the OVERRIDES map (the six specialised studios); they used the gdModule helper from the curriculum file:
+  "tg-unity-studio": {
+    programPhilosophy:
+      "Unity is particularly valuable because it provides a practical route into mobile, PC, web and interactive applications. Current Indian listings demonstrate demand for Unity developers across mobile, PC and multiplayer projects, and several listings specifically request C#, Unity, Git and completed or published game projects.",
+    learningOutcomes: [
+      "Unity environment & C# fundamentals",
+      "Gameplay programming",
+      "Physics",
+      "UI",
+      "Animation",
+      "Audio",
+      "AI",
+      "Optimization",
+      "Multiplayer fundamentals",
+      "Deployment",
+    ],
+    curriculum: [
+      gdModule("Unity Fundamentals", ["The Unity Editor", "Projects", "Scenes", "GameObjects", "Components", "Prefabs", "Assets", "Materials", "Lighting", "Basic game architecture"]),
+      gdModule("C# for Unity", ["Programming fundamentals", "Object-oriented programming", "Functions", "Classes", "Collections", "Events", "Debugging"]),
+      gdModule("Gameplay Programming", ["Player movement", "Cameras", "Input", "Interaction", "Combat", "Weapons", "Health", "Inventory", "Scoring", "Game-state systems"]),
+      gdModule("Unity Systems", ["UI", "Menus", "Physics", "Animation", "Audio", "Particle effects", "AI", "Enemy behaviour", "NPC systems"]),
+      gdModule("Advanced Unity", ["Optimization", "Profiling", "Shaders", "Lighting", "Asset management", "Mobile performance", "Debugging", "Build management"]),
+      gdModule("Production & Release", ["Git", "Team collaboration", "Testing", "Publishing", "Development of a complete Unity game"]),
+    ],
+    includes: [{ label: "A complete Unity game, built end to end", icon: "projects" }],
+    careerDirections: [
+      "Unity Developer",
+      "Game Developer",
+      "Gameplay Programmer",
+      "Unity 2D/3D Developer",
+      "Mobile Game Developer",
+      "XR / Interactive Developer",
+      "Junior Technical Designer",
+      "Game Tools Developer",
+      "Technical Game Developer",
+      "Gameplay Engineer",
+    ],
+    salaryNote:
+      "Current listings range from approximately ₹3–5 LPA for some Unity developer roles to ₹3–8 LPA for junior game-development roles, with an indicative early-career target of ₹3–8 LPA. This is a market indication, not a guarantee — actual compensation depends on demonstrable skill, portfolio and experience.",
+  },
+  "tg-unreal-studio": {
+    programPhilosophy:
+      "Unreal gives students exposure to one of the major professional game engines and develops skills that can extend beyond conventional games into interactive 3D, simulation, visualization, virtual production and immersive experiences.",
+    learningOutcomes: ["Unreal Engine environment", "Blueprints & C++", "Gameplay systems", "Materials & lighting", "Animation", "AI", "VFX & cinematics", "Environments", "Optimization"],
+    curriculum: [
+      gdModule("Unreal Engine Foundations", ["The Editor", "Projects", "Levels", "Actors", "Components", "Assets", "Materials", "Lighting"]),
+      gdModule("Blueprint Development", ["Variables", "Functions", "Events", "Communication", "Gameplay logic", "Reusable systems"]),
+      gdModule("C++ for Unreal", ["Character systems", "Player controllers", "Input", "Gameplay mechanics", "Physics", "Interaction"]),
+      gdModule("Visual Development", ["Materials", "Landscapes", "Lighting", "Niagara VFX", "Animation systems", "Cinematic sequencing"]),
+      gdModule("Advanced Development", ["AI", "Optimization", "Performance profiling", "Multiplayer fundamentals", "Production workflows"]),
+      gdModule("Final Production Project", ["A complete Unreal Engine game or interactive experience"]),
+    ],
+    includes: [{ label: "A complete Unreal Engine game or interactive experience", icon: "projects" }],
+    careerDirections: [
+      "Unreal Developer",
+      "Unreal Engine Developer",
+      "Gameplay Programmer",
+      "C++ Game Programmer",
+      "Technical Game Developer",
+      "Technical Designer",
+      "Simulation Developer",
+      "Virtual Production Developer",
+      "XR Developer",
+      "Game Systems Programmer",
+    ],
+    salaryNote:
+      "An indicative early-career range would be approximately ₹3–8 LPA, with specialist C++/Unreal/gameplay positions potentially moving beyond that range as experience develops. These are market indications, not guaranteed fresher salaries.",
+  },
+  "tg-gameart-studio": {
+    programPhilosophy:
+      "This course provides an entry into the visual-production side of the gaming industry while also creating transferable skills for animation, VFX, 3D visualization, interactive media and digital content production.",
+    learningOutcomes: [
+      "Drawing & visual fundamentals",
+      "Digital illustration & concept art",
+      "Character & environment design",
+      "Game UI",
+      "3D modelling, topology & UVs",
+      "Materials & texturing",
+      "Game-ready assets",
+    ],
+    curriculum: [
+      gdModule("Visual & Design Foundations", ["Composition", "Colour", "Shape", "Perspective", "Lighting", "Visual storytelling"]),
+      gdModule("2D Game Art", ["Concept development", "Characters", "Environments", "Props", "Icons", "Backgrounds", "Game interfaces"]),
+      gdModule("3D Game Art", ["Modelling", "Topology", "Low-poly and high-poly workflows", "UV mapping", "Materials", "Texturing", "Characters", "Environments", "Props"]),
+      gdModule("Game-Ready Production", ["Assets are optimized, exported and integrated into Unity or Unreal"]),
+      gdModule("Portfolio", ["A complete portfolio consisting of characters, environments, props, UI and a full game-art presentation"]),
+    ],
+    includes: [{ label: "A full game-art portfolio", icon: "portfolio" }],
+    careerDirections: [
+      "3D Game Artist",
+      "2D Game Artist",
+      "Character Artist",
+      "Environment Artist",
+      "Prop Artist",
+      "Concept Artist",
+      "3D Modeller",
+      "Texture Artist",
+      "Game UI Artist",
+      "Technical Artist",
+      "Asset Artist",
+      "Junior VFX Artist",
+      "Game Art Intern",
+    ],
+    salaryNote:
+      "A conservative early-career range would be around ₹2.5–6 LPA, depending heavily on portfolio quality, specialization and software proficiency; senior and specialized artists can progress well beyond entry-level pay. Portfolio quality matters more than any headline number here, since game-art hiring is particularly portfolio-driven.",
+  },
+  "tg-gamedesign-studio": {
+    programPhilosophy:
+      "Game design develops a combination of creative thinking, systems thinking, storytelling, problem solving and communication. It is also one of the strongest courses for students who have excellent game ideas but do not necessarily want programming to be their primary discipline.",
+    learningOutcomes: ["Analysing existing games", "Designing game systems", "Building playable prototypes", "Player, rules & progression design", "Difficulty, feedback & engagement"],
+    curriculum: [
+      gdModule("Core Design Subjects", ["Game Design Fundamentals", "Game Mechanics", "Game Loops", "Player Progression", "Game Balancing", "Difficulty Design", "Reward Systems", "Game Economy"]),
+      gdModule("Narrative & World", ["Narrative Design", "Character Design", "World Building", "Quest Design"]),
+      gdModule("Level & Experience Design", ["Level Design", "Multiplayer Design", "UI/UX", "Prototyping", "Playtesting"]),
+      gdModule("Professional Practice", [
+        "Creating professional Game Design Documents",
+        "Communicating ideas to programmers and artists",
+        "Evaluating prototypes",
+        "Refining a game based on playtesting",
+      ]),
+      gdModule("Final Project", ["A complete Game Design Document accompanied by a playable prototype"]),
+    ],
+    includes: [{ label: "A Game Design Document with a playable prototype", icon: "projects" }],
+    careerDirections: [
+      "Game Designer",
+      "Level Designer",
+      "Systems Designer",
+      "Narrative Designer",
+      "Quest Designer",
+      "Technical Designer",
+      "Game Economy Designer",
+      "UX Designer",
+      "Game Producer",
+      "Game Design Associate",
+    ],
+    salaryNote:
+      "A reasonable early-career range would be approximately ₹2.5–6 LPA, with progression depending strongly on experience, shipped projects and specialization. A strong portfolio demonstrating real game systems and playable prototypes matters more than any single figure.",
+  },
+  "tg-game-animation-vfx": {
+    programPhilosophy: "The skills can extend beyond games into animation, VFX, interactive media, virtual production, AR/VR and digital content creation.",
+    learningOutcomes: ["Animation principles", "Character & environment animation", "Game-specific animation systems", "VFX & particles", "Shaders & lighting", "Cameras & cinematics"],
+    curriculum: [
+      gdModule("Animation Core", ["Animation Fundamentals", "Character Animation", "Walk and Run Cycles", "Combat Animation", "Rigging", "Skinning"]),
+      gdModule("Game Animation", ["Applying animation inside interactive game systems"]),
+      gdModule("VFX", ["Particle Systems", "VFX", "Environmental Effects", "Shaders"]),
+      gdModule("Cinematics", ["Lighting", "Camera Systems", "Cutscenes", "Cinematics", "Sequencing"]),
+      gdModule("Final Project", ["A polished game-animation and VFX sequence"]),
+    ],
+    includes: [{ label: "A polished game-animation and VFX sequence", icon: "projects" }],
+    careerDirections: [
+      "Game Animator",
+      "3D Animator",
+      "Character Animator",
+      "VFX Artist",
+      "Game VFX Artist",
+      "Technical Artist",
+      "Cinematic Artist",
+      "Lighting Artist",
+      "Junior Technical Animator",
+      "Motion / Interactive Artist",
+    ],
+    salaryNote:
+      "An indicative early-career range would be approximately ₹2.5–6 LPA, with specialized technical-art and experienced animation/VFX roles potentially moving higher.",
+  },
+  "tg-ai-for-games": {
+    programPhilosophy:
+      "This is not positioned as a course where AI automatically creates an entire game. Students learn how AI can assist developers, designers and artists, alongside real game-AI systems such as NPC behaviour, decision-making and pathfinding. It works best as an advanced specialization layered on top of game development knowledge.",
+    learningOutcomes: [
+      "Game AI fundamentals",
+      "NPC behaviour & state machines",
+      "Pathfinding & decision-making",
+      "Procedural systems",
+      "Generative AI for ideation & coding assistance",
+      "AI-assisted asset & development workflows",
+    ],
+    curriculum: [
+      gdModule("Game AI Systems", ["Game AI Fundamentals", "NPC Behaviour", "Enemy AI", "State Machines", "Pathfinding", "Decision Systems", "Procedural Content"]),
+      gdModule("Generative AI", ["Generative AI Fundamentals", "AI-Assisted Programming", "AI-Assisted Game Design", "AI Dialogue", "AI-Assisted Asset Workflows"]),
+      gdModule("Applied & Responsible AI", ["AI-powered Gameplay", "Responsible AI Workflows"]),
+      gdModule("Final Project", ["An AI-driven gameplay system, such as intelligent NPCs, adaptive enemies or an AI-assisted game feature"]),
+    ],
+    includes: [{ label: "An AI-driven gameplay system", icon: "projects" }],
+    careerDirections: [
+      "Game AI Developer",
+      "AI Gameplay Programmer",
+      "Technical Game Developer",
+      "Technical Designer",
+      "Tools Developer",
+      "Procedural Content Developer",
+      "AI-Assisted Game Developer",
+      "Junior Game Programmer",
+    ],
+    salaryNote:
+      "Because these are specialized roles, compensation varies considerably and there isn't enough reliable course-level data to quote a specific range. Compensation can exceed general entry-level game-development roles as experience and technical depth increase.",
+  },

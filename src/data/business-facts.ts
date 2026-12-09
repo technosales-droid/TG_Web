@@ -4,7 +4,7 @@
 // (JSON-LD, the program pages' key-facts table, the FAQ) picks up the new value automatically. Never invent a
 // value for an unknown field anywhere else in the codebase; render nothing for it instead.
 import { SITE_URL } from "@/lib/site";
-import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG, GD_PROGRAM_SLUG } from "@/lib/program-routes";
+import { AI_PROGRAM_SLUG, DM_PROGRAM_SLUG } from "@/lib/program-routes";
 import { SOFTWARE_COURSES, softwareDurationIso } from "./software-courses";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -82,6 +82,11 @@ export interface ProgramFacts {
   emi: string | null;
 }
 
+/** Fees are never published on the site: every course points to the counsellor's number instead. */
+export const FEES_CALL_TEXT = `To know the fees, call ${BUSINESS.telephone}.`;
+/** The same number as a tel: link (no spaces). */
+export const FEES_CALL_HREF = `tel:${BUSINESS.telephone.replace(/\s+/g, "")}`;
+
 /** "Modules: 18 modules, 205 topics" for the older programs; "Structure: 10 levels" for a course that counts no topics. */
 export function structureFact(f: ProgramFacts): [label: string, value: string] {
   return f.topicCount === null
@@ -126,23 +131,6 @@ export const PROGRAM_FACTS: Record<string, ProgramFacts> = {
     // course-sections.tsx's Live Projects & Capstone note) -- not a fixed guarantee of 4, hence "up to".
     projectsLabel: "up to 4 live project tracks",
     learningSplit: { practical: 60, strategy: 25, tools: 15 },
-    fee: null,
-    nextBatch: null,
-    timings: null,
-    eligibility: null,
-    certificate: null,
-    demoClassAvailable: null,
-    emi: null,
-  },
-  [GD_PROGRAM_SLUG]: {
-    duration: null,
-    durationIso: null,
-    mode: "Offline / In-Person",
-    location: "Nashik, Maharashtra",
-    moduleCount: 7,
-    topicCount: 66,
-    projectsLabel: "5 projects",
-    learningTracks: ["Unity", "Unreal Engine"],
     fee: null,
     nextBatch: null,
     timings: null,

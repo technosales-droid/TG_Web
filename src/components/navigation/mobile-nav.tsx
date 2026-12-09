@@ -6,6 +6,7 @@ import {
   LEARNING_LINKS,
   SECONDARY_PROGRAMS,
   SIGNATURE_PROGRAM,
+  SOFTWARE_MENU_GROUPS,
   type NavLink,
 } from "@/components/navigation/nav-data";
 
@@ -100,6 +101,30 @@ export function MobileNav({
             </li>
           ))}
         </ul>
+        {SOFTWARE_MENU_GROUPS.map((group) => (
+          <div key={group.title} className="mt-1">
+            <Link
+              href={group.href}
+              onClick={onClose}
+              className="block rounded-md pt-3 pb-1 text-xs font-semibold tracking-widest text-primary uppercase focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              {group.title}
+            </Link>
+            <ul className="flex flex-col">
+              {group.courses.map((course) => (
+                <li key={course.href}>
+                  <Link
+                    href={course.href}
+                    onClick={onClose}
+                    className="block rounded-md py-2.5 pl-3 text-[15px] text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  >
+                    {course.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
       <div className="h-px bg-border" />
 
