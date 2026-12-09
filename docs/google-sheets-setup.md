@@ -67,6 +67,20 @@ twice, is missing its id, or sits under the wrong heading. Anything other than p
 2. Run `setup`. Your old tabs are kept and renamed `Old ...`; the new ones are created. Delete the old ones when sure.
 3. *Deploy > Manage deployments*, pencil, *New version*, *Deploy*. The URL does not change.
 
+## Email alerts for new leads (version 9)
+
+The script can email the team every time an enquiry, callback request or brochure download arrives (one email per batch).
+
+1. Replace the script with the current `docs/google-apps-script.gs` and run `setup` once.
+2. *Project Settings* (gear) > *Script properties* > *Add script property*: name `NOTIFY_EMAIL`, value the address to alert
+   (for example `admission@technogurukul.com`). Leave it out to send no email.
+3. *Deploy > Manage deployments*, pencil, *New version*, *Deploy*. The first time a lead arrives Google asks (once) for
+   permission to send email on your behalf: choose the owner account and allow it.
+4. Test: send an enquiry on the website. Mail quota is about 100 emails a day on a free Google account (1,500 on Workspace);
+   a busy moment is one email, not one per lead.
+
+An alert that cannot be sent never loses or blocks the saved row.
+
 ## Working the Sheet every day
 
 - Open the **Dashboard** first: it shows what is waiting.

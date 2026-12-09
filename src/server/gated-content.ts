@@ -34,29 +34,10 @@ export type GatedResourceContent =
   | { kind: "file"; file: string; downloadName: string; contentType: string }
   | { kind: "external"; url: string };
 
-// TEST ENTRIES: the two entries below exist only to test the access gate end to end. Delete them, and their records in
-// src/data/projects.ts and resources.ts, and private-content/access-test-resource.pdf, before launch.
-const PROJECT_CONTENT: Record<string, GatedProjectContent> = {
-  "access-test-project": {
-    longDescription:
-      "If you can read this, your access profile works. This entry exists so the Techno Gurukul team can check that projects open only after a visitor creates an access profile.",
-    problem: "Gated content must not be readable by anyone who has not registered, including through the page source or the network.",
-    solution: "The public catalogue holds only a preview. The full project is sent by the server, and only when the request carries a valid signed access session.",
-    outcomes: [
-      "A visitor without a profile sees the access form instead of this text.",
-      "A visitor with a profile sees this text, and the team records which content they opened.",
-    ],
-    relatedProgram: { label: "Explore Techno Gurukul programs", href: "/programs" },
-  },
-};
-const RESOURCE_CONTENT: Record<string, GatedResourceContent> = {
-  "access-test-resource": {
-    kind: "file",
-    file: "access-test-resource.pdf",
-    downloadName: "techno-gurukul-access-test.pdf",
-    contentType: "application/pdf",
-  },
-};
+// Nothing has been published yet, so both maps are empty (the access-gate test entries were removed on 2026-12-10; the
+// gate itself is still exercised by every brochure download).
+const PROJECT_CONTENT: Record<string, GatedProjectContent> = {};
+const RESOURCE_CONTENT: Record<string, GatedResourceContent> = {};
 
 /** A brochure PDF, gated the same way a resource file is. One entry per course currently open for enrolment. */
 export interface GatedBrochureContent {

@@ -65,6 +65,7 @@ export async function GET() {
 ${programs}
 
 - [All programs](${SITE_URL}/programs): Full list of current programs.
+- [Which course is right for you?](${SITE_URL}/compare-courses): Pick a course by goal, and compare duration, projects and requirements.
 
 ## Recent articles
 

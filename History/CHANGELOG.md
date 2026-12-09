@@ -1,5 +1,13 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 6: do everything that needs no owner input
+
+**Prompt (summary):** Do whatever can be done without the owner; at the end list what is needed from them.
+**Done:** see HISTORY.md prompt 6 addendum: course pre-fill on Apply/Enquire, callback form + API, email-alert Apps Script (v9) + setup doc, test fixtures removed, 404 page, /compare-courses, ItemList schema, sitemap/footer/llms entries.
+**Verified:** tsc, lint, build (67 pages); local prod server with a fake webhook: 21 assertions (see addendum), Apps Script syntax via node. **NOT verified:** visuals; the contact-form `?course=` pre-fill in a browser (it runs after mount; no browser tools by rule); the Apps Script in Google; real Sheet rows; real phone/mobile layout.
+**Open/next:** owner list (chat) and HISTORY section 9.
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 5: checkbox style + "what is missing" review
 
 **Prompt (summary):** Screenshot of the filter checkboxes (plain white squares): fix. Also: what else would make the site more complete overall?

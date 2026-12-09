@@ -21,6 +21,7 @@ export const footerNavigation: FooterGroup[] = [
     links: [
       { label: "Home", href: "/" },
       { label: "Programs", href: "/programs" },
+      { label: "Which course?", href: "/compare-courses" },
       { label: "Blogs", href: "/blogs" },
       { label: "Learning", href: "/learning" },
       { label: "Contact", href: "/contact" },

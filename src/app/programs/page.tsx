@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, courseListSchema } from "@/lib/schema";
+import { ALL_OFFERINGS } from "@/data/programs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProgramsDiscoverySection } from "@/components/programs/discovery/programs-discovery-section";
 import { ProgramsFinalCta } from "@/components/programs/programs-final-cta";
@@ -20,6 +21,7 @@ export default function Page() {
   return (
     <main>
       <JsonLd data={breadcrumbSchema([{ name: "Programs", path: "/programs" }])} />
+      <JsonLd data={courseListSchema(ALL_OFFERINGS.map((o) => ({ name: o.title, path: o.href })))} />
       <ProgramsHero />
       <ProgramsDiscoverySection />
       <ProgramsFinalCta />

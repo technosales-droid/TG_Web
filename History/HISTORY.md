@@ -2,7 +2,7 @@
 
 Purpose: a fresh chat reads this first and knows what the project is, what exists, what does not, and where work stopped.
 Legend: **[V]** = verified by me in the repo/files this session. **[D]** = taken from docs/memory/commit messages, not re-verified.
-Last updated: 2026-12-10 (end of prompt 5: styled checkboxes; prompt 4: Programs filter fix + push-account pin; prompt 3 mega-menu fix + 4 cover swaps; prompt 2 site-wide audit).
+Last updated: 2026-12-10 (end of prompt 6: callback form, course pre-fill, email-alert script, 404, compare page, fixtures removed; prompt 5: styled checkboxes; prompt 4: Programs filter fix + push-account pin; prompt 3 mega-menu fix + 4 cover swaps; prompt 2 site-wide audit).
 
 ---
 
@@ -91,6 +91,14 @@ Slugs are `<name>-course-nashik` (e.g. `adobe-after-effects-course-nashik`). The
 **Prompt 4 addendum (2026-12-10):** Programs filter rail fixed (live site screenshot showed nested scroll boxes and unsorted durations): no inner scroll boxes (the rail/sheet scrolls once), Topics sorted most-used first and show 8 with "Show all N" (a ticked topic always stays visible), Durations sorted shortest to longest numerically (`program-utils.ts` `buildFacets`, `program-filters.tsx` `CheckGroup initialVisible`). Git: this repo's `origin` is now `https://technosales-droid@github.com/technosales-droid/TG_Web.git` plus repo-local `credential.https://github.com.username=technosales-droid`, so Git Credential Manager does not show the GitHub account chooser (owner asked this NOT become a memory rule; it is recorded here, project-specific). Note: the site is live on technogurukul.com (seen in the owner's screenshot).
 
 **Prompt 5 addendum (2026-12-10):** all five checkboxes (Programs filters, Projects/Resources filters, contact form consent, access gate consent) now use one `.tg-checkbox` class in `globals.css` (rounded, brand-coloured fill + white tick, hover ring, disabled state) instead of the native white square with `accent-primary`. Not visually checked (no browser tools by rule).
+
+**Prompt 6 addendum (2026-12-10) -- everything doable without owner input:**
+- **Apply Now / Enquire Now** on a course page link to `/contact?course=<slug>`; `ContactForm` pre-fills interest + first message line after mount (`lib/course-enquiry.ts`).
+- **Request a callback** on every course page (`components/course/callback-form.tsx`, collapsed button in the sidebar card) -> `POST /api/callback` (`app/api/callback/route.ts`): name + phone + consent only, same guards as /api/enquiry (same-origin, per-IP + global limits, honeypot, min time, duplicate absorbing, per-phone cap), stored through `deliver("enquiry")` as an Enquiries row with blank email, `Reply by = Phone`, message "CALLBACK REQUEST: please call about the X course.", `page = /programs/<slug>`; fires the Pixel/CAPI Lead like the contact form. No Apps Script change needed for the row to land.
+- **Email alerts:** `docs/google-apps-script.gs` is now version 9 (`ALERT_TABS`, `notifyTeam`): one email per batch for new rows in Enquiries and Brochure Downloads, only if the script property `NOTIFY_EMAIL` is set; failures never block a save. Setup steps added to `docs/google-sheets-setup.md`. **NOT live until the owner pastes the new script, sets NOTIFY_EMAIL and deploys a new version** (cannot be done from here). Syntax checked with node only; never executed in Google.
+- **Test fixtures removed:** `access-test-project` / `access-test-resource` (data, gated content map, PDF -> `archive/unused-assets/`). `PROJECT_CONTENT` / `RESOURCE_CONTENT` are empty maps.
+- **404 page** `app/not-found.tsx` (branded, noindex, links + call number). **`/compare-courses`** ("Which course is right for you?": goal -> courses, Unity vs Unreal table from course data, all-courses table, counsellor CTA; in sitemap, footer, llms.txt). **ItemList JSON-LD** on /programs and the compare page.
+- Tested on a local prod server with a FAKE webhook on :4010 (so no real Sheet rows): callback guards (403 cross-origin, 400 too fast/honeypot/unknown course/bad phone/no consent/bad name), valid save, duplicate absorbed (exactly one record), payload shape, 404 page + noindex, compare page content/links, no price words, sitemap, ItemList. NOT visually checked.
 
 ## 5. Knowledge base for new courses (`F:\Technorep\TechnoGurukul\TG Knowledge Base`) **[V]**
 

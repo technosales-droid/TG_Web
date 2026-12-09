@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { cn } from "cn";
 import {
@@ -20,6 +20,7 @@ import {
 import { FOCUS } from "./contact-ui";
 import { Honeypot } from "@/components/access/form-ui";
 import { newSubmissionId } from "@/lib/access";
+import { courseForEnquiry } from "@/lib/course-enquiry";
 import { trackLead } from "@/lib/track";
 
 const FIELD =
@@ -120,6 +121,15 @@ export function ContactForm() {
   const [openedAt] = useState(() => Date.now());
   // Sent with the form so pressing Send twice, or retrying after a slow answer, is stored once.
   const [submissionId, setSubmissionId] = useState(newSubmissionId);
+
+  // "Apply Now" / "Enquire Now" on a course page open /contact?course=<slug>: start the form with that course chosen and a
+  // first line of message, both still editable. Read after mount (the page itself is static), and only into empty fields.
+  useEffect(() => {
+    const course = courseForEnquiry(new URLSearchParams(window.location.search).get("course") ?? "");
+    if (!course) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time pre-fill from the URL, which only exists in the browser
+    setValues((v) => ({ ...v, interest: v.interest || course.interest, message: v.message || `I would like to know more about the ${course.title} course.` }));
+  }, []);
 
   const errors = useMemo(() => validateEnquiry(values), [values]);
   const err = (k: Key) => (submitted || touched[k] ? errors[k] : undefined);

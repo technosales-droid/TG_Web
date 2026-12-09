@@ -114,3 +114,17 @@ export function faqSchema(items: { question: string; answer: string }[]) {
     })),
   };
 }
+
+/** An ItemList of the courses on a listing page, so search engines can see the whole set (names and addresses only). */
+export function courseListSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: `${SITE_URL}${item.path}`,
+    })),
+  };
+}

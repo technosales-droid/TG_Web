@@ -6,6 +6,8 @@ import { Award, BarChart3, ChevronRight, Clock, Hammer, Layers, Monitor, Play, S
 import type { LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import { BrochureButton } from "@/components/course/brochure-button";
+import { CallbackForm } from "@/components/course/callback-form";
+import { contactHrefForCourse } from "@/lib/course-enquiry";
 import { buttonVariants } from "@/components/ui/button";
 import type { CourseDetail } from "@/data/course-details";
 import { BUSINESS, FEES_CALL_HREF } from "@/data/business-facts";
@@ -116,8 +118,8 @@ export function CourseCard({ course: c }: { course: CourseDetail }) {
       <div className="p-5">
         <h2 className="text-xl font-semibold tracking-tight">Start building real skills</h2>
         <div className="mt-4 grid gap-2.5">
-          <Link href="/contact" className={cn(buttonVariants({ variant: "default" }), "h-12 w-full rounded-none text-base font-semibold")}>Apply Now</Link>
-          <Link href="/contact" className="inline-flex h-12 w-full items-center justify-center border border-primary text-base font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Enquire Now</Link>
+          <Link href={contactHrefForCourse(c.slug)} className={cn(buttonVariants({ variant: "default" }), "h-12 w-full rounded-none text-base font-semibold")}>Apply Now</Link>
+          <Link href={contactHrefForCourse(c.slug)} className="inline-flex h-12 w-full items-center justify-center border border-primary text-base font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Enquire Now</Link>
           <BrochureButton slug={c.slug} />
         </div>
         {/* Fees are never published on the site: every course points to the counsellor's number. */}
@@ -127,6 +129,7 @@ export function CourseCard({ course: c }: { course: CourseDetail }) {
             {BUSINESS.telephone}
           </a>
         </p>
+        <CallbackForm courseSlug={c.slug} courseTitle={c.title} />
         {c.note && <p className="mt-3 text-center text-sm text-muted-foreground">{c.note}</p>}
       </div>
     </aside>

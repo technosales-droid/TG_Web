@@ -10,6 +10,7 @@ const STATIC_PATHS = [
   "/",
   "/about",
   "/programs",
+  "/compare-courses",
   "/learning",
   ...(LEARNING_PROJECTS_RESOURCES_ENABLED ? ["/learning/projects", "/learning/resources"] : []),
   "/blogs",

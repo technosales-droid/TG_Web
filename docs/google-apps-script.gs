@@ -11,9 +11,13 @@
  *   healthCheck()  Tells you if the secret is set and every tab exists with the right columns.
  *   audit()        Checks every tab for lost, duplicated or misplaced rows and shows the result.
  *   deleteAllDataAndStartFresh()  Deletes every tab and all data, then builds clean empty tabs. Asks first.
+ *
+ * Email alerts (version 9): set the script property NOTIFY_EMAIL (Project Settings > Script properties) to the address
+ * that should be told about every new enquiry, callback request and brochure download, e.g. admission@technogurukul.com.
+ * Leave it unset and no email is sent. The first time it runs, Google asks you to allow the script to send email.
  */
 
-const VERSION = "8";
+const VERSION = "9";
 const TIMEZONE = "Asia/Kolkata";
 const ROOM = 2000; // rows prepared in each tab; more are added automatically
 
@@ -357,6 +361,7 @@ function writeItems(items, results) {
     if (key && known[key]) return;
     (groups[it.tab] = groups[it.tab] || []).push(it);
   });
+  const fresh = []; // rows really written this time (not repeats), for the email alert
   Object.keys(groups).forEach(function (tab) {
     try {
       const have = recentIds(tab);
@@ -371,10 +376,32 @@ function writeItems(items, results) {
       });
       if (rows.length) appendMany(tab, rows);
       if (Object.keys(done).length) cache.putAll(done, 21600);
+      if (ALERT_TABS[tab]) rows.forEach(function (r) { fresh.push({ tab: tab, row: r }); });
     } catch (err) {
       groups[tab].forEach(function (x) { results[x.i] = { ok: false, error: String(err) }; });
     }
   });
+  // An alert must never lose or fail a saved record, so any problem sending it is ignored.
+  try { notifyTeam(fresh); } catch (ignore) {}
+}
+
+// Tabs whose new rows are emailed to NOTIFY_EMAIL, and what to call each in the subject line.
+const ALERT_TABS = { "Enquiries": "enquiry", "Brochure Downloads": "brochure download" };
+
+/** One email per batch, listing every new enquiry / callback request / brochure download. No-op without NOTIFY_EMAIL. */
+function notifyTeam(fresh) {
+  const NL = String.fromCharCode(10);
+  const to = PropertiesService.getScriptProperties().getProperty("NOTIFY_EMAIL");
+  if (!to || !fresh.length) return;
+  const blocks = fresh.map(function (f) {
+    const cols = TABS[f.tab].cols;
+    const show = ["Received at", "Name", "Phone", "Email", "Interested in", "Content", "Message", "Reply by", "Current status", "Heard about us via", "Came from"];
+    const lines = cols.map(function (c, i) { return show.indexOf(c) >= 0 && f.row[i] ? c + ": " + f.row[i] : ""; }).filter(function (l) { return l; });
+    return "[" + ALERT_TABS[f.tab] + "]" + NL + lines.join(NL);
+  });
+  const n = fresh.length;
+  MailApp.sendEmail(to, "Techno Gurukul: " + n + " new " + (n === 1 ? "lead" : "leads") + " on the website",
+    blocks.join(NL + NL + "----" + NL + NL) + NL + NL + "The full record is in the Google Sheet. Follow up soon: leads go cold fast.");
 }
 
 /** The ids in the most recent rows of a tab, as an object used like a set. */
