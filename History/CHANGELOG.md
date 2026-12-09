@@ -1,5 +1,12 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 4: stop the GitHub account popup; fix Programs filters
+
+**Prompt (summary):** Screenshot of GitHub's "Select an account" chooser (shown on push): never show it, always push as technosales-droid, no memory rule (project-specific). Fix the filter tab on the Programs page (screenshot of technogurukul.com/programs; the sentence was cut off, so this assumes the Programs filters).
+**Done:** origin URL now includes `technosales-droid@`, repo-local credential username set; filters: no nested scroll boxes, topics most-used first with "Show all N", durations in numeric order.
+**Verified:** tsc, lint, build; `git ls-remote` and the push ran with `GCM_INTERACTIVE=never` (no chooser). **NOT verified:** the filter rail visually (no browser tools by rule); the cut-off part of the request.
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 3: fix Programs menu layout, alternative covers, what's pending
 
 **Prompt (summary):** Screenshot of the Programs hover menu with the right column clipped and uneven; fix the layout. Brochure covers are fine, but use alternatives from the website where possible. List what is still pending.

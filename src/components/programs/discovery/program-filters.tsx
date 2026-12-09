@@ -18,6 +18,7 @@ function CheckGroup({
   selected,
   onChange,
   defaultOpen = false,
+  initialVisible,
 }: {
   id: string;
   label: string;
@@ -25,8 +26,13 @@ function CheckGroup({
   selected: string[];
   onChange: (next: string[]) => void;
   defaultOpen?: boolean;
+  /** Show only this many options until "Show all" is pressed (a chosen option is always shown). */
+  initialVisible?: number;
 }) {
+  const [showAll, setShowAll] = useState(false);
   if (options.length === 0) return null;
+  const limit = initialVisible && !showAll ? initialVisible : options.length;
+  const visible = options.filter((o, i) => i < limit || selected.includes(o.value));
   return (
     <details id={id} open={defaultOpen || selected.length > 0} className="group border-t border-primary/10 py-3">
       <summary className={cn("flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden", FOCUS)}>
@@ -38,8 +44,8 @@ function CheckGroup({
       </summary>
       <fieldset className="mt-2 min-w-0">
         <legend className="sr-only">{label}</legend>
-        <ul className="max-h-52 overflow-y-auto pr-1">
-          {options.map((o) => {
+        <ul>
+          {visible.map((o) => {
             const on = selected.includes(o.value);
             return (
               <li key={o.value}>
@@ -59,6 +65,16 @@ function CheckGroup({
             );
           })}
         </ul>
+        {initialVisible && options.length > initialVisible && (
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
+            className={cn("mt-1 min-h-9 rounded px-0.5 text-sm font-semibold text-primary underline-offset-4 hover:underline", FOCUS)}
+          >
+            {showAll ? "Show fewer" : `Show all ${options.length}`}
+          </button>
+        )}
       </fieldset>
     </details>
   );
@@ -72,6 +88,7 @@ export function FilterGroups({ idPrefix, state, facets, onChange }: { idPrefix: 
         id={`${idPrefix}-topics`}
         label="Topics"
         defaultOpen
+        initialVisible={8}
         options={facets.topics}
         selected={state.topics}
         onChange={(topics) => onChange({ topics })}

@@ -46,14 +46,18 @@ export function buildFacets(offerings: OfferingWithCategory[]): Facets {
       label: c.name,
       count: offerings.filter((o) => o.categorySlug === c.slug).length,
     })),
+    // Most-used topics first (alphabetical among equals), so the short list the filter shows by default is the useful one.
     topics: uniq(offerings.flatMap((o) => o.tags))
-      .sort(alpha)
-      .map((t) => ({ value: t, label: t, count: offerings.filter((o) => o.tags.includes(t)).length })),
-    durations: uniq(offerings.flatMap((o) => (o.duration ? [o.duration] : []))).map((d) => ({
-      value: d,
-      label: d,
-      count: offerings.filter((o) => o.duration === d).length,
-    })),
+      .map((t) => ({ value: t, label: t, count: offerings.filter((o) => o.tags.includes(t)).length }))
+      .sort((a, b) => b.count - a.count || alpha(a.label, b.label)),
+    // Shortest first: "1.8 Months", "3 Months", "3–3.5 Months", "3.5 Months", "4 Months", ...
+    durations: uniq(offerings.flatMap((o) => (o.duration ? [o.duration] : [])))
+      .sort((a, b) => parseFloat(a) - parseFloat(b) || alpha(a, b))
+      .map((d) => ({
+        value: d,
+        label: d,
+        count: offerings.filter((o) => o.duration === d).length,
+      })),
   };
 }
 
