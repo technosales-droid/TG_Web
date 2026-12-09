@@ -68,7 +68,7 @@ export const SOFTWARE_MENU_GROUPS: MenuGroup[] = SOFTWARE_CATEGORIES.map((cat) =
 }));
 
 /** The course finder and side-by-side comparison. */
-export const COMPARE_LINK: NavLink = { label: "Compare Courses", href: "/compare-courses" };
+export const COMPARE_LINK: NavLink = { label: "Find Your Course", href: "/compare-courses#quest" };
 
 export const LEARNING_LINKS: NavLink[] = LEARNING_PROJECTS_RESOURCES_ENABLED
   ? [

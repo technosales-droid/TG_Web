@@ -143,8 +143,8 @@ export function ProgramsMenu() {
                 <Columns3 className="size-5" />
               </span>
               <span>
-                <span className="block text-sm font-semibold text-foreground">Not sure which course? Compare courses</span>
-                <span className="block text-xs text-muted-foreground">Pick by what you want to make, or put courses side by side.</span>
+                <span className="block text-sm font-semibold text-foreground">Not sure which course? Take the 1-minute quest</span>
+                <span className="block text-xs text-muted-foreground">Answer 4 quick questions, or put courses side by side.</span>
               </span>
             </span>
             <ArrowRight className="size-4 shrink-0 text-primary transition-transform duration-300 motion-safe:group-hover/item:translate-x-1" aria-hidden="true" />

@@ -69,3 +69,9 @@ export function trackContact(method: "phone" | "whatsapp" | "email") {
   if (read().marketing) window.fbq?.("track", "Contact", { content_category: method });
   if (read().analytics) window.dataLayer?.push({ event: "contact_click", method });
 }
+
+/** A visitor finished the Course Quest quiz (analytics only, consent-gated). Sends the suggested course and the quiz's
+ * friendly label, never anything personal: the quiz asks for no personal details. */
+export function trackQuizComplete(params: { topCourse: string; goal: string }) {
+  if (read().analytics) window.dataLayer?.push({ event: "quiz_complete", top_course: params.topCourse, quiz_goal: params.goal });
+}

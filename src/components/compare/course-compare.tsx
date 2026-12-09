@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Columns3, Layers, Plus } from "lucide-react";
 import { cn } from "cn";
+import { CourseQuiz } from "@/components/compare/course-quiz";
 import {
   COMPARE_COURSES,
   COMPARE_GOALS,
@@ -82,13 +83,20 @@ export function CourseCompare() {
 
   const groups = [...new Set(COMPARE_COURSES.map((c) => c.category))];
 
+  const compareThese = (slugs: string[]) => {
+    setSelected(slugs);
+    document.getElementById("compare")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <>
+      <CourseQuiz onCompare={compareThese} />
+
       {/* ------------------------------------------------------------------ Find by goal */}
       <section id="find" aria-labelledby="find-h" className="scroll-mt-28 px-4 py-10 sm:px-6">
         <div className="mx-auto max-w-[1350px]">
-          <h2 id="find-h" className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">1. What do you want to do?</h2>
-          <p className="mt-2 text-base text-muted-foreground">Pick a goal. We show the courses that teach it.</p>
+          <h2 id="find-h" className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Or browse by goal</h2>
+          <p className="mt-2 text-base text-muted-foreground">Pick what you want to do. We show the courses that teach it.</p>
 
           <div role="group" aria-label="Goal" className="mt-5 flex flex-wrap gap-2">
             {[{ id: "all", label: "All courses" }, ...COMPARE_GOALS].map((g) => {
@@ -163,7 +171,7 @@ export function CourseCompare() {
         <div className="mx-auto max-w-[1350px]">
           <h2 id="compare-h" className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             <Columns3 className="size-7 text-primary" aria-hidden="true" />
-            2. Compare side by side
+            Compare side by side
           </h2>
           <p className="mt-2 text-base text-muted-foreground">Choose up to {MAX_COMPARE} courses, or start from a popular pair.</p>
 
@@ -225,17 +233,17 @@ export function CourseCompare() {
                 Show only what is different
               </label>
 
-              <div className="mt-3 overflow-x-auto rounded-2xl border border-primary/15 bg-card shadow-sm">
+              <div className="mt-3 overflow-x-auto rounded-2xl border border-primary/15 bg-card shadow-sm md:overflow-visible">
                 <table className="w-full border-collapse text-left" style={{ minWidth: `${9 + picked.length * 15}rem` }}>
                   <caption className="sr-only">Comparison of {picked.map((c) => c.title).join(", ")}</caption>
                   <thead>
                     <tr>
-                      <td className="sticky left-0 z-10 w-36 bg-card p-3 align-bottom" />
+                      <td className="sticky left-0 z-10 w-36 rounded-tl-2xl bg-card p-3 align-bottom md:top-28 md:z-20" />
                       {picked.map((c) => (
-                        <th key={c.slug} scope="col" className="min-w-[14rem] border-l border-primary/10 p-3 align-top font-normal">
-                          <Link href={c.href} className={cn("group block", FOCUS)}>
-                            <Cover course={c} className="aspect-video w-full rounded-xl" sizes="(min-width: 1024px) 28vw, 70vw" />
-                            <span className="mt-3 block text-lg leading-snug font-semibold tracking-tight text-foreground group-hover:text-primary">{c.title}</span>
+                        <th key={c.slug} scope="col" className="min-w-[14rem] border-l border-primary/10 bg-card p-3 align-top font-normal shadow-[0_1px_0_0_rgba(12,112,154,0.15)] md:sticky md:top-28 md:z-20">
+                          <Link href={c.href} className={cn("group flex items-center gap-3", FOCUS)}>
+                            <Cover course={c} className="h-14 w-20 shrink-0 rounded-lg" sizes="80px" />
+                            <span className="block text-base leading-snug font-semibold tracking-tight text-foreground group-hover:text-primary">{c.title}</span>
                           </Link>
                           <button type="button" onClick={() => toggle(c.slug)} className={cn("mt-1 min-h-9 rounded text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground", FOCUS)}>
                             Remove

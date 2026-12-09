@@ -107,7 +107,7 @@ export function MobileNav({
           onClick={onClose}
           className="mt-1 block rounded-md py-3 text-[15px] font-medium text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
-          {COMPARE_LINK.label}: find the right course
+          {COMPARE_LINK.label}: 1-minute quiz
         </Link>
         {SOFTWARE_MENU_GROUPS.map((group) => (
           <div key={group.title} className="mt-1">

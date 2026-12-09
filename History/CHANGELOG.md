@@ -1,5 +1,12 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 8: research gamified course finders, then build "Course Quest"
+
+**Prompt (summary):** Better logic/UI/UX, gamification; research online first, find the best, recreate it.
+**Done:** web research (5 searches: gamified course-finder quizzes, quiz-funnel results pages, Duolingo onboarding, one-question-per-screen/progress patterns, Baymard/NN-g comparison tables), then the quiz, its scoring, the reordered compare page, sticky compact comparison headers, new entry-point wording. See HISTORY prompt 8 addendum.
+**Verified:** tsc, lint, build (67 pages); scoring tests (all 432 combinations, scenario checks); jsdom click-through (30 assertions); server HTML + entry points. **NOT verified:** real browser rendering, animations, mobile layout, touch behaviour, real analytics events; research statistics are vendor-reported.
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 7: rebuild the compare page; make it reachable; menu tile overlap
 
 **Prompt (summary):** Screenshots show the Programs menu with overlapping text on the left tiles and a plain compare page. Make a better layout (learn from browsers/other sites), and add /compare-courses to the nav or program pages.

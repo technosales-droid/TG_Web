@@ -26,7 +26,21 @@ export interface CompareCourse {
   computer: string;
   /** Whether the software itself costs extra, as the course states it; "" when not stated. */
   software: string;
+  /** Length in months (the first number of `duration`), for matching against how long someone wants to study. */
+  months: number;
+  /** How much programming the course involves, from its own description: C# / Blueprint + C++ ("heavy"), "almost no code"
+   * ("light"), "no code" ("none"). "" for courses where code is not a feature. */
+  code: "" | "heavy" | "light" | "none";
+  /** True when the course's own requirements ask for 32 GB RAM (Online students; Offline students use institute PCs). */
+  strongPc: boolean;
 }
+
+const CODE_LEVEL: Record<string, CompareCourse["code"]> = {
+  "unity-game-development-course-nashik": "heavy",
+  "unreal-engine-game-development-course-nashik": "heavy",
+  "unreal-cinematics-and-environments-course-nashik": "light",
+  "unity-cinematics-and-environments-course-nashik": "none",
+};
 
 const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
@@ -49,6 +63,9 @@ export const COMPARE_COURSES: CompareCourse[] = ALL_OFFERINGS.map((o) => {
     tools: sw ? sw.tools.join(", ") : "",
     computer: sw ? cap(sw.requirements[0].replace(/ \(Online students\).*$/, "").replace(/^A laptop or PC (that can run [^:]+: |with )/, "")) : "",
     software: sw ? sw.requirements[1] ?? "" : "",
+    months: parseFloat(o.duration ?? "") || 0,
+    code: CODE_LEVEL[o.slug] ?? "",
+    strongPc: sw ? /\b32 GB\b/.test(sw.requirements[0]) : false,
   };
 });
 

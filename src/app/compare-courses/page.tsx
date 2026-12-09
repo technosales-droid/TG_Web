@@ -29,12 +29,15 @@ export default function Page() {
           </div>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">Which course is right for you?</h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Pick what you want to make, then put the courses side by side. Every course is taught online or offline, and you can add
-            another later.
+            Take the one-minute quest for a match, browse by what you want to make, or put courses side by side. Every course is
+            taught online or offline, and you can add another later.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a href="#find" className="inline-flex h-12 items-center rounded-full bg-primary px-7 text-base font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-              Find by goal
+            <a href="#quest" className="inline-flex h-12 items-center rounded-full bg-primary px-7 text-base font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              Take the quest
+            </a>
+            <a href="#find" className="inline-flex h-12 items-center rounded-full border border-primary/30 px-7 text-base font-semibold text-primary hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              Browse by goal
             </a>
             <a href="#compare" className="inline-flex h-12 items-center rounded-full border border-primary/30 px-7 text-base font-semibold text-primary hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               Compare side by side
