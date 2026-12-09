@@ -314,7 +314,7 @@ export function ContactForm() {
               set("consent", e.target.checked);
               touch("consent");
             }}
-            className={cn("mt-0.5 size-5 shrink-0 accent-primary", FOCUS)}
+            className={cn("tg-checkbox mt-0.5 size-5 shrink-0", FOCUS)}
           />
           <label htmlFor="contact-consent" className="text-sm leading-relaxed text-foreground sm:text-base">
             I agree to be contacted by Techno Gurukul regarding this enquiry.

@@ -245,3 +245,50 @@
 body:has(dialog[open]) [data-cookie-banner] {
   display: none;
 }
+
+/* One checkbox look for the whole site (filters, forms, consent): a rounded box that fills with the brand colour and a
+   white tick when checked. Native checkboxes render as a stark white square on the cream background. Size comes from
+   the element's own size-* class; the tick scales with it. */
+@layer components {
+  .tg-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+    border: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent);
+    border-radius: 0.3rem;
+    background-color: var(--card);
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .tg-checkbox::after {
+    content: "";
+    width: 62%;
+    height: 62%;
+    background-color: var(--primary-foreground);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transform: scale(0);
+    transition: transform 150ms ease;
+  }
+  .tg-checkbox:hover:not(:disabled) {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+  }
+  .tg-checkbox:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+  .tg-checkbox:checked::after {
+    transform: scale(1);
+  }
+  .tg-checkbox:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-checkbox,
+    .tg-checkbox::after {
+      transition: none;
+    }
+  }
+}

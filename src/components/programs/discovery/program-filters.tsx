@@ -55,7 +55,7 @@ function CheckGroup({
                       type="checkbox"
                       checked={on}
                       onChange={() => onChange(on ? selected.filter((v) => v !== o.value) : [...selected, o.value])}
-                      className={cn("size-4 shrink-0 accent-primary", FOCUS)}
+                      className={cn("tg-checkbox size-[1.125rem] shrink-0", FOCUS)}
                     />
                     <span className="[overflow-wrap:anywhere]">{o.label}</span>
                   </span>

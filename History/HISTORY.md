@@ -2,7 +2,7 @@
 
 Purpose: a fresh chat reads this first and knows what the project is, what exists, what does not, and where work stopped.
 Legend: **[V]** = verified by me in the repo/files this session. **[D]** = taken from docs/memory/commit messages, not re-verified.
-Last updated: 2026-12-10 (end of prompt 4: Programs filter fix + push-account pin; prompt 3 mega-menu fix + 4 cover swaps; prompt 2 site-wide audit).
+Last updated: 2026-12-10 (end of prompt 5: styled checkboxes; prompt 4: Programs filter fix + push-account pin; prompt 3 mega-menu fix + 4 cover swaps; prompt 2 site-wide audit).
 
 ---
 
@@ -89,6 +89,8 @@ Slugs are `<name>-course-nashik` (e.g. `adobe-after-effects-course-nashik`). The
 **Prompt 3 addendum (2026-12-10):** Programs mega-menu fixed after the owner's screenshot (right column was clipped, third heading wrapped): grid `minmax(0,0.95fr)` + 3 `minmax(0,1fr)` columns, course list `grid-cols-[minmax(0,1fr)]`, links `w-full min-w-0`, names wrap instead of truncating, headings 11px nowrap. Four covers switched to the site's own photos (Unity GD = `course-tg-unity-studio`, Unreal Engine GD = `course-tg-unreal-studio`, Maya = `course-tg-gamedesign-studio`, Blender = `course-tg-gameart-studio`); the brochure versions are in `archive/course-covers-brochure/`. Menu fix NOT visually re-checked (rule: no browser tools); owner should reload and look.
 
 **Prompt 4 addendum (2026-12-10):** Programs filter rail fixed (live site screenshot showed nested scroll boxes and unsorted durations): no inner scroll boxes (the rail/sheet scrolls once), Topics sorted most-used first and show 8 with "Show all N" (a ticked topic always stays visible), Durations sorted shortest to longest numerically (`program-utils.ts` `buildFacets`, `program-filters.tsx` `CheckGroup initialVisible`). Git: this repo's `origin` is now `https://technosales-droid@github.com/technosales-droid/TG_Web.git` plus repo-local `credential.https://github.com.username=technosales-droid`, so Git Credential Manager does not show the GitHub account chooser (owner asked this NOT become a memory rule; it is recorded here, project-specific). Note: the site is live on technogurukul.com (seen in the owner's screenshot).
+
+**Prompt 5 addendum (2026-12-10):** all five checkboxes (Programs filters, Projects/Resources filters, contact form consent, access gate consent) now use one `.tg-checkbox` class in `globals.css` (rounded, brand-coloured fill + white tick, hover ring, disabled state) instead of the native white square with `accent-primary`. Not visually checked (no browser tools by rule).
 
 ## 5. Knowledge base for new courses (`F:\Technorep\TechnoGurukul\TG Knowledge Base`) **[V]**
 

@@ -1,5 +1,12 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 5: checkbox style + "what is missing" review
+
+**Prompt (summary):** Screenshot of the filter checkboxes (plain white squares): fix. Also: what else would make the site more complete overall?
+**Done:** `.tg-checkbox` style applied to every checkbox on the site. Gave the owner a prioritised gap list in chat (no code).
+**Verified:** tsc, lint, build; the CSS is present in the built stylesheet. **NOT verified:** how it looks (no browser tools by rule).
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 4: stop the GitHub account popup; fix Programs filters
 
 **Prompt (summary):** Screenshot of GitHub's "Select an account" chooser (shown on push): never show it, always push as technosales-droid, no memory rule (project-specific). Fix the filter tab on the Programs page (screenshot of technogurukul.com/programs; the sentence was cut off, so this assumes the Programs filters).

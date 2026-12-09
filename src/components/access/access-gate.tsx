@@ -205,7 +205,7 @@ export function AccessGate({
       )}
 
       <label className={cn("mt-5 flex items-start gap-3 rounded-xl border border-primary/15 bg-muted/50 p-3.5 text-sm leading-relaxed", minor ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:border-primary/30")}>
-        <input type="checkbox" checked={v.marketingConsent && !minor} disabled={minor} onChange={(e) => set("marketingConsent", e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[#0c709a]" />
+        <input type="checkbox" checked={v.marketingConsent && !minor} disabled={minor} onChange={(e) => set("marketingConsent", e.target.checked)} className="tg-checkbox mt-0.5 size-5 shrink-0" />
         <span className="text-foreground/90">
           I agree to be contacted by Techno Gurukul regarding courses, admissions, programs, resources, career opportunities, or related services.
           <span className="mt-1 block text-[13px] text-muted-foreground">Optional. You can continue without ticking this, and change your mind at any time.</span>
