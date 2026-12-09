@@ -1,5 +1,13 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 3: fix Programs menu layout, alternative covers, what's pending
+
+**Prompt (summary):** Screenshot of the Programs hover menu with the right column clipped and uneven; fix the layout. Brochure covers are fine, but use alternatives from the website where possible. List what is still pending.
+**Done:** menu grid/overflow fix (programs-menu.tsx); Unity GD, Unreal GD, Maya, Blender covers replaced with the site's own `course-tg-*` photos (alt text updated), brochure versions archived in `archive/course-covers-brochure/`.
+**Verified:** tsc, lint, build pass. **NOT verified:** the menu visually (no browser tools by rule; reasoning from the screenshot: the unconstrained grid column let the `truncate` rows grow past the card), cover crops in each card size.
+**Open/next:** HISTORY section 9 plus the list given to the owner in chat.
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 2: audit, course images, navigation, popup, no-price call line, Game Development archive
 
 **Prompt (summary):** Find relevant images for each new course (leave AI and Digital Marketing), use the brochure covers; do a whole-website audit (navigation hover-down, metadata, everything not yet updated); update the 45 s popup, cards/icons, stale Digital Marketing/Game Development copy; stash whatever is not needed off the site; no prices anywhere, instead "to know the fees, call" + the number already in contacts.

@@ -742,20 +742,22 @@ export function softwareSeo(c: SoftwareCourse): { title: string; description: st
   };
 }
 
-// Each course's cover photo: the photo from the cover of its own brochure (the brochure text and its printed fee are
-// not part of the file), cropped to 16:9 and saved as /public/courses/<slug without "-course-nashik">.jpg.
+// Each course's cover photo, saved as /public/courses/<slug without "-course-nashik">.jpg (16:9). Nine are the photo from
+// the cover of the course's own brochure (not the brochure text or its printed fee); Unity and Unreal game development,
+// Maya and Blender use the site's own photos of that software at work (public/brand/course-tg-*.png). The brochure
+// versions of those four are kept in archive/course-covers-brochure/.
 const IMAGE_ALT: Record<string, string> = {
   "adobe-photoshop-course-nashik": "A fog-covered castle on a hill beneath a cloudy sky",
   "adobe-illustrator-course-nashik": "A bold vector illustration of a toucan on a branch against a dark blue background",
   "adobe-premiere-pro-course-nashik": "A camera operator silhouetted against bright, colourful beams of light",
   "adobe-after-effects-course-nashik": "A silhouetted figure standing inside a glowing, colourful digital light tunnel",
   "davinci-resolve-course-nashik": "A camera operator seen from behind, seated in front of blue stage lights",
-  "autodesk-maya-course-nashik": "A dark, detailed 3D-rendered human head with glowing red highlights",
-  "blender-course-nashik": "A low-poly 3D camp scene with an orange tent and a campfire at dusk",
+  "autodesk-maya-course-nashik": "A designer working on a 3D character rig across two screens",
+  "blender-course-nashik": "An artist sculpting a 3D character on a monitor and drawing tablet",
   "substance-3d-painter-course-nashik": "Glossy red discs and a rough stone, showing detailed 3D material textures",
   "marmoset-toolbag-course-nashik": "A white studio set with a softbox light, as used to light and present 3D work",
-  "unity-game-development-course-nashik": "A walled medieval town with autumn trees, seen from above in a real-time game engine",
-  "unreal-engine-game-development-course-nashik": "A white robot character aiming a weapon inside a stone-arch game level",
+  "unity-game-development-course-nashik": "A student building a game in the Unity editor across two monitors",
+  "unreal-engine-game-development-course-nashik": "A character facing a large mechanical creature in an Unreal Engine scene",
   "unity-cinematics-and-environments-course-nashik": "A cinematic game scene of a soldier running across a field as explosions go off",
   "unreal-cinematics-and-environments-course-nashik": "A lush, forested mountain landscape rendered in a real-time engine",
 };

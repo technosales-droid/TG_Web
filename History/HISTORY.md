@@ -2,7 +2,7 @@
 
 Purpose: a fresh chat reads this first and knows what the project is, what exists, what does not, and where work stopped.
 Legend: **[V]** = verified by me in the repo/files this session. **[D]** = taken from docs/memory/commit messages, not re-verified.
-Last updated: 2026-12-10 (end of prompt 2: site-wide audit, course images, nav/footer/home/hero/popup, call-for-fees, Game Development archive).
+Last updated: 2026-12-10 (end of prompt 3: mega-menu layout fix + 4 cover swaps; prompt 2 was the site-wide audit).
 
 ---
 
@@ -85,6 +85,8 @@ Slugs are `<name>-course-nashik` (e.g. `adobe-after-effects-course-nashik`). The
 - **Game Development cleanup:** the old combined program and its 6 studios were unreachable code; moved to `archive/game-development-paused/` (as `.txt`, with a restore README), along with its brochure PDF. Blog links and CTAs that pointed at the paused program now go to `/programs?category=game-engines-and-cinematics` (`GAME_COURSES_HREF`), and sentences that described the old program (AI-in-games, team projects, capstone, both engines in one course) were reworded. `/programs/game-development-course-nashik` 307-redirects to that category. `GD_PROGRAM_SLUG/HREF` remain only for that redirect and the legacy catalogue chain.
 - **Archived/unused:** `archive/unused-assets/` (hero-video.mp4, programs-game-development.mp4, programs-gamedesign-studio.mp4 [git-ignored], programs-3d-animation.jpg, programs-ai-ml.jpg), `archive/proposed-courses.ts.txt`. `tsconfig.json` excludes `archive/`.
 - **Deliberately left:** legacy catalogue chain (`catalogue.ts`, `course-catalogue.ts`, `future-catalogue.ts`: still read by the switched-off Projects/Resources validation and by DM curriculum), the `access-test-*` fixtures (docs say delete before launch), demo testimonials (hidden), the 6 game-themed blog articles and their `course-tg-*` images (still used by the blog), the six "coming soon" teasers.
+
+**Prompt 3 addendum (2026-12-10):** Programs mega-menu fixed after the owner's screenshot (right column was clipped, third heading wrapped): grid `minmax(0,0.95fr)` + 3 `minmax(0,1fr)` columns, course list `grid-cols-[minmax(0,1fr)]`, links `w-full min-w-0`, names wrap instead of truncating, headings 11px nowrap. Four covers switched to the site's own photos (Unity GD = `course-tg-unity-studio`, Unreal Engine GD = `course-tg-unreal-studio`, Maya = `course-tg-gamedesign-studio`, Blender = `course-tg-gameart-studio`); the brochure versions are in `archive/course-covers-brochure/`. Menu fix NOT visually re-checked (rule: no browser tools); owner should reload and look.
 
 ## 5. Knowledge base for new courses (`F:\Technorep\TechnoGurukul\TG Knowledge Base`) **[V]**
 

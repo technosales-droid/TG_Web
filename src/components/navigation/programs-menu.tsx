@@ -73,13 +73,13 @@ function CourseLink({ course }: { course: MenuCourse }) {
     <NavigationMenuLink
       render={<Link href={course.href} />}
       closeOnClick
-      className="group/item flex-row items-center gap-3 rounded-xl p-1.5"
+      className="group/item w-full min-w-0 flex-row items-center gap-3 rounded-xl p-1.5"
     >
       <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
         <Image src={course.image} alt="" fill sizes="44px" className="object-cover transition-transform duration-500 motion-safe:group-hover/item:scale-110" />
       </span>
-      <span className="min-w-0">
-        <span className="block truncate text-sm font-medium text-foreground">{course.label}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm leading-snug font-medium text-foreground">{course.label}</span>
         <span className="block text-xs text-muted-foreground">{course.meta}</span>
       </span>
     </NavigationMenuLink>
@@ -107,7 +107,7 @@ export function ProgramsMenu() {
             </NavigationMenuLink>
           </div>
 
-          <div className="grid grid-cols-[minmax(0,1.15fr)_repeat(3,minmax(0,1fr))] gap-x-5">
+          <div className="grid grid-cols-[minmax(0,0.95fr)_repeat(3,minmax(0,1fr))] gap-x-6">
             <div className="grid content-start gap-3">
               <Tile program={SIGNATURE_PROGRAM} flagship className="h-[10.25rem]" />
               {SECONDARY_PROGRAMS.map((program) => (
@@ -119,11 +119,11 @@ export function ProgramsMenu() {
                 <NavigationMenuLink
                   render={<Link href={group.href} />}
                   closeOnClick
-                  className="mb-1 w-auto px-1.5 py-1 text-xs font-semibold tracking-widest text-primary uppercase"
+                  className="mb-1 w-auto px-1.5 py-1 text-[11px] font-semibold tracking-wider whitespace-nowrap text-primary uppercase"
                 >
                   {group.title}
                 </NavigationMenuLink>
-                <ul className="grid gap-0.5">
+                <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
                   {group.courses.map((course) => (
                     <li key={course.href}>
                       <CourseLink course={course} />
