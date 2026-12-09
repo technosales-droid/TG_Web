@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SOFTWARE_MENU_GROUPS } from "@/components/navigation/nav-data";
+import { CompareBanner } from "@/components/programs/compare-banner";
 
 // The single-software courses on the homepage, grouped as on /programs. Built from the same data as the Programs
 // menu and catalogue, so it cannot drift from what is actually offered. Server component: plain links and images.
@@ -62,6 +63,8 @@ export function SoftwareCourses() {
             </div>
           ))}
         </div>
+
+        <CompareBanner className="mt-12 !px-0 sm:!px-0" />
       </div>
     </section>
   );

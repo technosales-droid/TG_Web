@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  COMPARE_LINK,
   CTA_LINK,
   LEARNING_LINKS,
   SECONDARY_PROGRAMS,
@@ -101,6 +102,13 @@ export function MobileNav({
             </li>
           ))}
         </ul>
+        <Link
+          href={COMPARE_LINK.href}
+          onClick={onClose}
+          className="mt-1 block rounded-md py-3 text-[15px] font-medium text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          {COMPARE_LINK.label}: find the right course
+        </Link>
         {SOFTWARE_MENU_GROUPS.map((group) => (
           <div key={group.title} className="mt-1">
             <Link

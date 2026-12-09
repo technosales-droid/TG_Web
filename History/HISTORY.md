@@ -2,7 +2,7 @@
 
 Purpose: a fresh chat reads this first and knows what the project is, what exists, what does not, and where work stopped.
 Legend: **[V]** = verified by me in the repo/files this session. **[D]** = taken from docs/memory/commit messages, not re-verified.
-Last updated: 2026-12-10 (end of prompt 6: callback form, course pre-fill, email-alert script, 404, compare page, fixtures removed; prompt 5: styled checkboxes; prompt 4: Programs filter fix + push-account pin; prompt 3 mega-menu fix + 4 cover swaps; prompt 2 site-wide audit).
+Last updated: 2026-12-10 (end of prompt 7: compare page rebuilt + entry points; prompt 6: callback form, course pre-fill, email-alert script, 404, compare page, fixtures removed; prompt 5: styled checkboxes; prompt 4: Programs filter fix + push-account pin; prompt 3 mega-menu fix + 4 cover swaps; prompt 2 site-wide audit).
 
 ---
 
@@ -99,6 +99,8 @@ Slugs are `<name>-course-nashik` (e.g. `adobe-after-effects-course-nashik`). The
 - **Test fixtures removed:** `access-test-project` / `access-test-resource` (data, gated content map, PDF -> `archive/unused-assets/`). `PROJECT_CONTENT` / `RESOURCE_CONTENT` are empty maps.
 - **404 page** `app/not-found.tsx` (branded, noindex, links + call number). **`/compare-courses`** ("Which course is right for you?": goal -> courses, Unity vs Unreal table from course data, all-courses table, counsellor CTA; in sitemap, footer, llms.txt). **ItemList JSON-LD** on /programs and the compare page.
 - Tested on a local prod server with a FAKE webhook on :4010 (so no real Sheet rows): callback guards (403 cross-origin, 400 too fast/honeypot/unknown course/bad phone/no consent/bad name), valid save, duplicate absorbed (exactly one record), payload shape, 404 page + noindex, compare page content/links, no price words, sitemap, ItemList. NOT visually checked.
+
+**Prompt 7 addendum (2026-12-10):** `/compare-courses` rebuilt (owner called the first version poor) as an interactive tool: `components/compare/course-compare.tsx` (client) + `data/compare.ts` (all facts derived from course data). Part 1 goal chips filter 15 image course cards (View course / Compare toggle that adds to part 2); part 2 side-by-side table for up to 3 courses (selects grouped by category, 5 preset pairs, "show only what is different", sticky first column, horizontal scroll on phones, missing values say "Not listed"). `?a=<slug>` pre-selects a course (used by the course page's "Compare with another course" link). Entry points: Programs mega-menu bottom strip, mobile menu, `CompareBanner` on /programs and under the home Software Courses section, link in every course card, footer ("Which course?"), sitemap, llms.txt. Menu tile overlap fixed (duplicate eyebrow removed, tiles taller). Design basis: common comparison-tool patterns (goal filters, select-and-compare, difference toggle); no live browsing or browser automation was used. NOT visually checked.
 
 ## 5. Knowledge base for new courses (`F:\Technorep\TechnoGurukul\TG Knowledge Base`) **[V]**
 

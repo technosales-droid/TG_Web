@@ -1,5 +1,12 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 7: rebuild the compare page; make it reachable; menu tile overlap
+
+**Prompt (summary):** Screenshots show the Programs menu with overlapping text on the left tiles and a plain compare page. Make a better layout (learn from browsers/other sites), and add /compare-courses to the nav or program pages.
+**Done:** see HISTORY.md prompt 7 addendum.
+**Verified:** tsc, lint, build (67 pages); local prod server assertions: two sections, goal chips, presets, 15 cards, default Unity-vs-Unreal table in server HTML with real requirement text, no price words, ItemList, banner on /programs and home, course-page compare link, footer link, mobile-nav entry (panel text split by a comment node, confirmed in HTML). **NOT verified:** the interactive behaviour (chips, selects, Compare toggle, scroll-to) and layout in a browser; the menu tile fix visually.
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 6: do everything that needs no owner input
 
 **Prompt (summary):** Do whatever can be done without the owner; at the end list what is needed from them.

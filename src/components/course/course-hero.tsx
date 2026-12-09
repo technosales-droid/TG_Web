@@ -130,6 +130,11 @@ export function CourseCard({ course: c }: { course: CourseDetail }) {
           </a>
         </p>
         <CallbackForm courseSlug={c.slug} courseTitle={c.title} />
+        <p className="mt-4 text-center text-sm">
+          <Link href={`/compare-courses?a=${encodeURIComponent(c.slug)}`} className="font-semibold text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            Compare with another course
+          </Link>
+        </p>
         {c.note && <p className="mt-3 text-center text-sm text-muted-foreground">{c.note}</p>}
       </div>
     </aside>

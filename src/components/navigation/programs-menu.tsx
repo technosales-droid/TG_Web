@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Columns3, Sparkles } from "lucide-react";
 import { cn } from "cn";
 import {
   NavigationMenuContent,
@@ -8,7 +8,7 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { SECONDARY_PROGRAMS, SIGNATURE_PROGRAM, SOFTWARE_MENU_GROUPS, type MenuCourse, type ProgramLink } from "@/components/navigation/nav-data";
+import { COMPARE_LINK, SECONDARY_PROGRAMS, SIGNATURE_PROGRAM, SOFTWARE_MENU_GROUPS, type MenuCourse, type ProgramLink } from "@/components/navigation/nav-data";
 
 function Tile({
   program,
@@ -58,7 +58,6 @@ function Tile({
       </span>
 
       <span className={cn("absolute inset-x-0 bottom-0 block", flagship ? "p-5" : "p-3.5")}>
-        <span className="mb-1 block text-[11px] font-semibold tracking-widest text-white/75 uppercase">{program.eyebrow}</span>
         <span className={cn("block leading-tight font-semibold", flagship ? "text-2xl" : "text-sm")}>{program.label}</span>
         <span className={cn("mt-1 block text-white/80", flagship ? "max-w-xs text-sm" : "line-clamp-2 text-xs")}>
           {program.tagline}
@@ -109,9 +108,9 @@ export function ProgramsMenu() {
 
           <div className="grid grid-cols-[minmax(0,0.95fr)_repeat(3,minmax(0,1fr))] gap-x-6">
             <div className="grid content-start gap-3">
-              <Tile program={SIGNATURE_PROGRAM} flagship className="h-[10.25rem]" />
+              <Tile program={SIGNATURE_PROGRAM} flagship className="h-[11.25rem]" />
               {SECONDARY_PROGRAMS.map((program) => (
-                <Tile key={program.href} program={program} className="h-[7.5rem]" />
+                <Tile key={program.href} program={program} className="h-[8.25rem]" />
               ))}
             </div>
             {SOFTWARE_MENU_GROUPS.map((group) => (
@@ -133,6 +132,23 @@ export function ProgramsMenu() {
               </div>
             ))}
           </div>
+
+          <NavigationMenuLink
+            render={<Link href={COMPARE_LINK.href} />}
+            closeOnClick
+            className="group/item mt-5 flex-row items-center justify-between gap-3 rounded-2xl border border-primary/15 bg-accent/70 px-4 py-3 hover:bg-accent"
+          >
+            <span className="flex items-center gap-3">
+              <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                <Columns3 className="size-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-foreground">Not sure which course? Compare courses</span>
+                <span className="block text-xs text-muted-foreground">Pick by what you want to make, or put courses side by side.</span>
+              </span>
+            </span>
+            <ArrowRight className="size-4 shrink-0 text-primary transition-transform duration-300 motion-safe:group-hover/item:translate-x-1" aria-hidden="true" />
+          </NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
