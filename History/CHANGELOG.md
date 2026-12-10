@@ -1,5 +1,12 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 9: revert the course images
+
+**Prompt:** "All good, just revert the course image to the original one."
+**Done:** `public/courses/{unity-game-development,unreal-engine-game-development,autodesk-maya,blender}.jpg` restored to the brochure photos (sizes match the originals); site-photo versions archived; alt texts and the comment in `software-courses.ts` restored.
+**Verified:** tsc; file sizes/dimensions of the restored images (1280x720). **NOT verified:** visually.
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 8: research gamified course finders, then build "Course Quest"
 
 **Prompt (summary):** Better logic/UI/UX, gamification; research online first, find the best, recreate it.

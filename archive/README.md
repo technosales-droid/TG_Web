@@ -25,3 +25,8 @@ Files nothing referenced, taken out of `public/` (they were being shipped to eve
 
 ## proposed-courses.ts.txt
 An unused file of earlier course ideas (no consumer in the code): archived, not deleted.
+
+## course-covers-site-photos/
+Alternative course covers made from the site's own photos (`public/brand/course-tg-*.png`) for Unity Game Development,
+Unreal Engine Game Development, Autodesk Maya and Blender. Used briefly on 2026-12-10, then reverted to the brochure photos at the
+owner's request. Copy one over `public/courses/<name>.jpg` (and update its alt text in `src/data/software-courses.ts`) to use it again.
