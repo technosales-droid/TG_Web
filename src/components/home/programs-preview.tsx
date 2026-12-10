@@ -81,7 +81,7 @@ function useRevealOnView<T extends HTMLElement>() {
 
 /**
  * The future-course ecosystem: clearly separate from, and visually quieter than, the two courses open for
- * enrolment right now (see AvailableCourses). Every card is muted and carries a "Coming Soon" label; none of them
+ * enrolment right now (see CoursesShowcase). Every card is muted and carries a "Coming Soon" label; none of them
  * link anywhere, because none of them are enrollable yet.
  */
 export function ComingSoonPrograms() {

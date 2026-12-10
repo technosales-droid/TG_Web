@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { cn } from "cn";
 import { useModal } from "../../learning/projects/use-modal";
+import { CourseQuestRailCard } from "../course-quest-entry";
 import { EMPTY_STATE, activeFilterCount, isFiltering, type Facets, type ProgramState } from "./program-utils";
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -111,6 +112,7 @@ export function FilterRail({ state, facets, onChange, onReset }: { state: Progra
       aria-label="Program filters"
       className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:w-64 lg:shrink-0 lg:self-start lg:overflow-y-auto lg:pr-2 xl:w-72"
     >
+      <CourseQuestRailCard />
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-bold tracking-widest text-foreground uppercase">Filters</h3>
         {isFiltering(state) && (

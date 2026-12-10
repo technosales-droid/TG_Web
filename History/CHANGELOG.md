@@ -1,5 +1,12 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-10, prompt 10: move the quest call-out; merge the home course sections
+
+**Prompt (summary):** The "Take the quest" banner sits badly in the middle of /programs: put it in the filter area/beside sort. On the home page do not call them "Software Courses" (just courses), fix the layout from Available Courses to Software Courses and make it more creative.
+**Done:** see HISTORY prompt 10 addendum. Quest entry now in the filter rail (lg+) and toolbar pill (<lg); one "Our Courses" home section (flagship feature cards + tabbed poster grid + quest tile); old components deleted.
+**Verified:** tsc, lint, build; local prod server HTML: no "Software Courses"/"Available Courses" text on home, all 15 course links present, no price words, quest card/pill present on /programs and the old banner gone. **NOT verified:** how any of it looks or behaves in a browser (tab switching, animations, mobile swipe row, grid fill at each breakpoint, rail height with the new card).
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 9: revert the course images
 
 **Prompt:** "All good, just revert the course image to the original one."

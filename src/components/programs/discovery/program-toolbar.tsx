@@ -5,6 +5,7 @@ import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { cn } from "cn";
 import { PROGRAM_CATEGORIES } from "@/data/programs";
 import { ViewToggle } from "../../learning/projects/project-view-toggle";
+import { CourseQuestPill } from "../course-quest-entry";
 import { SORT_OPTIONS, activeChips, activeFilterCount, type ProgramState, type SortKey } from "./program-utils";
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -140,6 +141,7 @@ export function ResultsToolbar({
           <SlidersHorizontal className="size-4" aria-hidden="true" />
           Filters{count > 0 && ` (${count})`}
         </button>
+        <CourseQuestPill className="lg:hidden" />
         <SortSelect value={state.sort} onChange={(sort) => onChange({ sort })} />
         <ViewToggle view={state.view} onChange={(view) => onChange({ view })} />
       </div>

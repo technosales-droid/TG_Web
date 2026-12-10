@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
-import { AvailableCourses } from "@/components/home/available-courses";
-import { SoftwareCourses } from "@/components/home/software-courses";
+import { CoursesShowcase } from "@/components/home/courses-showcase";
 import { LearningApproach } from "@/components/home/learning-approach";
 import { OutcomesShowcase } from "@/components/home/outcomes-showcase";
 import { ComingSoonPrograms } from "@/components/home/programs-preview";
@@ -19,8 +18,7 @@ export default function Page() {
   return (
     <main>
       <Hero />
-      <AvailableCourses />
-      <SoftwareCourses />
+      <CoursesShowcase />
       <LearningApproach />
       <OutcomesShowcase />
       <ComingSoonPrograms />
