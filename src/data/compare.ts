@@ -38,8 +38,6 @@ export interface CompareCourse {
 const CODE_LEVEL: Record<string, CompareCourse["code"]> = {
   "unity-game-development-course-nashik": "heavy",
   "unreal-engine-game-development-course-nashik": "heavy",
-  "unreal-cinematics-and-environments-course-nashik": "light",
-  "unity-cinematics-and-environments-course-nashik": "none",
 };
 
 const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
@@ -79,7 +77,6 @@ export const COMPARE_GOALS: { id: string; label: string; slugs: string[] }[] = [
   { id: "3d", label: "Model and animate in 3D", slugs: ["autodesk-maya-course-nashik", "blender-course-nashik"] },
   { id: "texture", label: "Texture, light and present 3D", slugs: ["substance-3d-painter-course-nashik", "marmoset-toolbag-course-nashik"] },
   { id: "games", label: "Build games", slugs: ["unity-game-development-course-nashik", "unreal-engine-game-development-course-nashik"] },
-  { id: "cinematics", label: "Make cinematic worlds, no code", slugs: ["unity-cinematics-and-environments-course-nashik", "unreal-cinematics-and-environments-course-nashik"] },
   { id: "ai", label: "Use AI", slugs: [AI_PROGRAM_SLUG] },
   { id: "marketing", label: "Market online", slugs: [DM_PROGRAM_SLUG] },
 ];
@@ -90,7 +87,6 @@ export const COMPARE_PRESETS: { label: string; slugs: string[] }[] = [
   { label: "Maya vs Blender", slugs: ["autodesk-maya-course-nashik", "blender-course-nashik"] },
   { label: "Photoshop vs Illustrator", slugs: ["adobe-photoshop-course-nashik", "adobe-illustrator-course-nashik"] },
   { label: "Premiere Pro vs DaVinci Resolve", slugs: ["adobe-premiere-pro-course-nashik", "davinci-resolve-course-nashik"] },
-  { label: "Unity vs Unreal cinematics", slugs: ["unity-cinematics-and-environments-course-nashik", "unreal-cinematics-and-environments-course-nashik"] },
 ];
 
 export const MAX_COMPARE = 3;

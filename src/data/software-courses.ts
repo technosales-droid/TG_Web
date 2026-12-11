@@ -1,4 +1,4 @@
-// The 13 single-software courses, the one source for everything the site says about them.
+// The 11 single-software courses (Unity and Unreal Cinematics & Environments are paused, see archive/cinematics-courses-paused/), the one source for everything the site says about them.
 //
 // Source: Techno Gurukul's own brochures and programme documents (TG Knowledge Base, 2026-12-09), cross-checked with the
 // FINAL pricing dashboard. Every number and phrase below is stated there. Deliberately NOT here:
@@ -75,8 +75,8 @@ export const SOFTWARE_CATEGORIES: { slug: SoftwareCategorySlug; name: string; de
   },
   {
     slug: "game-engines-and-cinematics",
-    name: "Game Engines & Cinematics",
-    description: "Single-software courses in Unity and Unreal Engine for game development and cinematic environments, taught online or in person.",
+    name: "Game Engines",
+    description: "Single-software courses in Unity and Unreal Engine for game development, taught online or in person.",
   },
 ];
 
@@ -537,7 +537,7 @@ export const SOFTWARE_COURSES: SoftwareCourse[] = [
     brochureFile: "brochure-marmoset-toolbag.pdf",
   },
 
-  // ---------------------------------------------------------------- Game Engines & Cinematics
+  // ---------------------------------------------------------------- Game Engines
   {
     slug: "unity-game-development-course-nashik",
     title: "Unity Game Development",
@@ -633,100 +633,6 @@ export const SOFTWARE_COURSES: SoftwareCourse[] = [
     trademark: "Unreal and Unreal Engine are trademarks of Epic Games; this course is not affiliated with or endorsed by Epic Games.",
     brochureFile: "brochure-unreal-engine-game-development.pdf",
   },
-  {
-    slug: "unity-cinematics-and-environments-course-nashik",
-    title: "Unity Cinematics & Environments",
-    categorySlug: "game-engines-and-cinematics",
-    subtitle: "Environments, lighting, Timeline & Cinemachine, with no code",
-    description:
-      "Build worlds and film them in Unity 6, with no code: terrain, lighting, Timeline, Cinemachine and effects.",
-    duration: "5 Months",
-    months: 5,
-    sessions: "36 live lectures of 2 hours",
-    unit: "Level",
-    projectCount: 3,
-    projectsLabel: "3 final projects",
-    tags: ["Cinematics", "Unity"],
-    tools: ["Unity 6", "Cinemachine", "Timeline", "Shader Graph", "VFX Graph"],
-    outcomes: [
-      "Set up scenes, prefabs, materials and lighting in URP",
-      "Sculpt and paint terrain, and dress it with trees and grass",
-      "Greybox and build with modular kits, roads and rivers",
-      "Create water, skies, fog and colour-graded moods",
-      "Film scenes with Timeline and Cinemachine cameras",
-      "Animate characters and add dialogue, music and sound",
-      "Make effects with Shader Graph, particles and VFX Graph",
-      "Export a finished cinematic and a portfolio sheet",
-    ],
-    levels: [
-      lv("Unity for Artists", "The editor, prefabs, URP materials, lighting, cameras and delivery."),
-      lv("Terrain, Vegetation & Greyboxing", "Terrain sculpting, trees and grass, ProBuilder, modular kits, roads and rivers."),
-      lv("Water, Skies, Atmosphere & Performance", "Water, skies, fog and god rays, colour grading, baking and LODs."),
-      lv("Cinematography, Timeline & Cinemachine", "Shot sizes, Timeline, virtual cameras, camera moves, animation and look-at."),
-      lv("Sound, Lens Effects & Export", "Dialogue and audio, signals, depth of field, cutscene structure and Recorder."),
-      lv("Shader Graph, Particles & VFX Graph", "Dissolve and glow shaders, water and foliage, smoke, fire and magic effects."),
-      lv("Final Film & Portfolio", "Planning, editing and finishing the final cinematic, and your showreel."),
-    ],
-    projects: [
-      pj("Environment Diorama", "A lit, post-processed environment", "Terrain, ProBuilder and supplied assets"),
-      pj("Cinematic Cutscene", "45–60 seconds", "Built with Timeline and Cinemachine"),
-      pj("Cinematic Showreel Piece", "Environment, camera work, effects and sound in one short cinematic"),
-    ],
-    requirements: [
-      `A laptop or PC with 16 GB RAM, an SSD with 50 GB free and a dedicated graphics card (Online students). ${OFFLINE_PC}`,
-      "Unity 6 is free. The course uses the Universal Render Pipeline.",
-    ],
-    trademark: "Unity is a trademark of Unity Technologies; this course is not affiliated with or endorsed by Unity Technologies.",
-    brochureFile: "brochure-unity-cinematics-and-environments.pdf",
-  },
-  {
-    slug: "unreal-cinematics-and-environments-course-nashik",
-    title: "Unreal Cinematics & Environments",
-    categorySlug: "game-engines-and-cinematics",
-    subtitle: "Landscape, Lumen, Sequencer, MetaHuman & virtual production",
-    description:
-      "Build cinematic worlds in Unreal Engine 5.8, with almost no code: Landscape, Lumen, Sequencer, MetaHuman, Niagara and virtual production.",
-    duration: "6 Months",
-    months: 6,
-    sessions: "42 live lectures of 2 hours",
-    unit: "Level",
-    projectCount: 3,
-    projectsLabel: "3 final projects",
-    tags: ["Cinematics", "Unreal Engine"],
-    tools: ["Unreal Engine 5.8", "Sequencer", "MetaHuman", "Niagara"],
-    outcomes: [
-      "Build scenes with Nanite meshes, materials and Lumen lighting",
-      "Sculpt landscapes and scatter forests with PCG",
-      "Create water, skies, clouds, fog and large worlds",
-      "Shoot scenes with Sequencer and cine cameras",
-      "Animate MetaHuman characters, faces and lip sync",
-      "Render with Movie Render Queue and grade the result",
-      "Make effects with Niagara and advanced materials",
-      "Understand virtual production, LED volumes and virtual cameras",
-    ],
-    levels: [
-      lv("Unreal for Artists", "The editor, Nanite, materials, Lumen, post process, Fab and Megascans, packaging."),
-      lv("Landscape, Foliage & PCG", "Landscape sculpting and materials, foliage, PCG scattering and modular kits."),
-      lv("Water, Sky & Large Worlds", "Water, sky and clouds, fog and mood, World Partition and performance."),
-      lv("Sequencer & Cine Cameras", "Cinematography, Sequencer, cine cameras, rails, cranes and camera cuts."),
-      lv("Characters & MetaHuman", "Retargeting, Control Rig, MetaHuman characters, facial animation and lip sync."),
-      lv("Sound, Rendering & Finishing", "Audio, master sequences, Movie Render Queue, path tracing and colour."),
-      lv("Niagara, Materials & Triggers", "Niagara effects, advanced materials, Blueprint triggers, decals and polish."),
-      lv("Virtual Production", "LED volumes, Live Link, virtual cameras, compositing and green screen."),
-      lv("Final Film & Portfolio", "Finishing the final film, your showreel and portfolio."),
-    ],
-    projects: [
-      pj("Cinematic Environment", "A lit environment", "Landscape, Megascans and Lumen"),
-      pj("Sequencer Scene with a MetaHuman", "A 60 second scene", "Camera work, a MetaHuman and sound"),
-      pj("Short Film or Virtual Production Shot", "A final short cinematic", "Rendered with Movie Render Queue"),
-    ],
-    requirements: [
-      `A laptop or PC with 32 GB RAM, an SSD with 150 GB free, an 8-core processor and an RTX 3060 class graphics card or better (Online students). ${OFFLINE_PC}`,
-      "Unreal Engine 5.8 is free.",
-    ],
-    trademark: "Unreal, Unreal Engine and MetaHuman are trademarks of Epic Games; this course is not affiliated with or endorsed by Epic Games.",
-    brochureFile: "brochure-unreal-cinematics-and-environments.pdf",
-  },
 ];
 
 export const getSoftwareCourse = (slug: string) => SOFTWARE_COURSES.find((c) => c.slug === slug);
@@ -757,8 +663,6 @@ const IMAGE_ALT: Record<string, string> = {
   "marmoset-toolbag-course-nashik": "A white studio set with a softbox light, as used to light and present 3D work",
   "unity-game-development-course-nashik": "A walled medieval town with autumn trees, seen from above in a real-time game engine",
   "unreal-engine-game-development-course-nashik": "A white robot character aiming a weapon inside a stone-arch game level",
-  "unity-cinematics-and-environments-course-nashik": "A cinematic game scene of a soldier running across a field as explosions go off",
-  "unreal-cinematics-and-environments-course-nashik": "A lush, forested mountain landscape rendered in a real-time engine",
 };
 
 export const softwareImage = (c: SoftwareCourse): { src: string; alt: string } => ({

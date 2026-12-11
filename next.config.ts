@@ -80,6 +80,9 @@ const nextConfig: NextConfig = {
       // archive/game-development-paused/). Old links, bookmarks and blog posts land on the Unity / Unreal courses.
       // `permanent: false` (a 307) because the combined program may return; the courses it points at exist today.
       { source: "/programs/game-development-course-nashik", destination: "/programs?category=game-engines-and-cinematics", permanent: false },
+      // The two Cinematics & Environments courses are paused (archive/cinematics-courses-paused/); 307, not 301, because they may return.
+      { source: "/programs/unity-cinematics-and-environments-course-nashik", destination: "/programs?category=game-engines-and-cinematics", permanent: false },
+      { source: "/programs/unreal-cinematics-and-environments-course-nashik", destination: "/programs?category=game-engines-and-cinematics", permanent: false },
     ];
   },
 };

@@ -1,5 +1,12 @@
 # CHANGELOG (append-only, newest first)
 
+## 2026-12-11, prompt 11: remove the two Cinematics courses for now
+
+**Prompt:** "Remove the Unreal Cinematics and Unity Cinematics from the catalog at the moment."
+**Done:** see HISTORY prompt 11 addendum. Records/brochures/covers archived with restore README; compare goals/preset, quiz option + archetype, quiz check script, category name, two 307 redirects, home grid layout adjusted for 11 cards.
+**Verified:** tsc, lint, quiz scoring script (384 combos); see commit for build/server checks. **NOT verified:** visuals (home grid at each breakpoint, the compact quest tile).
+**Commit:** the commit containing this entry.
+
 ## 2026-12-10, prompt 10: move the quest call-out; merge the home course sections
 
 **Prompt (summary):** The "Take the quest" banner sits badly in the middle of /programs: put it in the filter area/beside sort. On the home page do not call them "Software Courses" (just courses), fix the layout from Available Courses to Software Courses and make it more creative.

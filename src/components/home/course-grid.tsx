@@ -25,11 +25,6 @@ export interface CourseTab {
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-// With the 13 courses, the quest tile fills the last row exactly at each column count (3 / 4 / 5); on a filtered tab
-// it simply takes its own full row.
-const QUEST_SPAN_ALL = "sm:col-span-2 lg:col-span-3 xl:col-span-2";
-const QUEST_SPAN_FILTERED = "sm:col-span-full";
-
 /** The home page's course browser: category tabs over poster-style cards, ending in the Course Quest tile. */
 export function CourseGrid({ courses, tabs }: { courses: CourseTile[]; tabs: CourseTab[] }) {
   const [tab, setTab] = useState("all");
@@ -62,7 +57,7 @@ export function CourseGrid({ courses, tabs }: { courses: CourseTile[]; tabs: Cou
 
       <ul
         key={tab}
-        className="mt-6 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 xl:grid-cols-5"
+        className="mt-6 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 2xl:grid-cols-6"
       >
         {shown.map((c, i) => (
           <li
@@ -81,7 +76,7 @@ export function CourseGrid({ courses, tabs }: { courses: CourseTile[]; tabs: Cou
                 src={c.image}
                 alt={c.alt}
                 fill
-                sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 62vw"
+                sizes="(min-width: 1536px) 16vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 62vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10" />
@@ -100,33 +95,29 @@ export function CourseGrid({ courses, tabs }: { courses: CourseTile[]; tabs: Cou
           </li>
         ))}
 
-        <li
-          className={cn(
-            "w-[78%] shrink-0 snap-start min-[480px]:w-[56%] sm:w-auto",
-            tab === "all" ? QUEST_SPAN_ALL : QUEST_SPAN_FILTERED
-          )}
-        >
-          <div className="relative isolate flex h-full min-h-[20rem] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-[#0b5f84] to-[#083f58] p-6 text-primary-foreground sm:min-h-0 sm:p-7">
+        <li className="w-[62%] shrink-0 snap-start min-[480px]:w-[44%] sm:w-auto">
+          {/* One card-sized tile (4:5, like the course cards). With the 11 courses it completes the last row at 3, 4 and 6 columns. */}
+          <div className="relative isolate flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-[#0b5f84] to-[#083f58] p-4 text-primary-foreground lg:p-5">
             <span aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 size-44 rounded-full bg-brand-sky/30 blur-3xl" />
             <span aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 size-40 rounded-full bg-white/10 blur-3xl" />
             <div className="relative">
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-white/15">
-                <Sparkles className="size-5" aria-hidden="true" />
+              <span className="flex size-9 items-center justify-center rounded-xl bg-white/15 lg:size-11 lg:rounded-2xl">
+                <Sparkles className="size-[1.125rem] lg:size-5" aria-hidden="true" />
               </span>
-              <p className="mt-4 text-2xl leading-tight font-semibold tracking-tight text-balance">Not sure which one is yours?</p>
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-primary-foreground/80">
+              <p className="mt-3 text-lg leading-tight font-semibold tracking-tight text-balance lg:mt-4 lg:text-2xl">Not sure which one is yours?</p>
+              <p className="mt-2 hidden text-sm leading-relaxed text-primary-foreground/80 xl:block">
                 Take the one-minute Course Quest. A few quick questions and we&rsquo;ll match you to the courses that fit.
               </p>
             </div>
-            <div className="relative mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="relative">
               <Link
                 href={QUEST_HREF}
-                className={cn("inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-base font-semibold text-primary transition-colors hover:bg-white/90", FOCUS)}
+                className={cn("inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-primary transition-colors hover:bg-white/90 lg:text-base", FOCUS)}
               >
                 Take the quest
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <Link href={COMPARE_HREF} className={cn("min-h-11 rounded py-2 text-sm font-medium text-primary-foreground/90 underline-offset-4 hover:underline", FOCUS)}>
+              <Link href={COMPARE_HREF} className={cn("mt-1 hidden min-h-11 items-center justify-center rounded text-sm font-medium text-primary-foreground/90 underline-offset-4 hover:underline xl:flex", FOCUS)}>
                 or compare courses
               </Link>
             </div>

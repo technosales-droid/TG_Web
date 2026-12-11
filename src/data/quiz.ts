@@ -31,7 +31,6 @@ export const QUIZ: QuizQuestion[] = [
       { goal: "3d", label: "3D characters, props and animation", because: "You want to model and animate in 3D" },
       { goal: "texture", label: "Realistic textures and polished 3D renders", because: "You want to texture, light and present 3D work" },
       { goal: "games", label: "Games that people can play", because: "You want to build games" },
-      { goal: "cinematics", label: "Cinematic worlds and film scenes", because: "You want to build and film cinematic worlds" },
       { goal: "ai", label: "AI tools, assistants and automation", because: "You want to build with AI" },
       { goal: "marketing", label: "Campaigns that bring customers to a business", because: "You want to market a business online" },
     ],
@@ -78,7 +77,6 @@ export const ARCHETYPES: Record<string, { name: string; line: string }> = {
   "3d": { name: "The 3D Artist", line: "You want to build characters and objects that feel real." },
   texture: { name: "The Detail Perfectionist", line: "You care about surfaces, light and the final polish." },
   games: { name: "The Game Builder", line: "You want people to play what you make." },
-  cinematics: { name: "The World Builder", line: "You see whole scenes and the camera moving through them." },
   ai: { name: "The Automator", line: "You want to build things that think and work for you." },
   marketing: { name: "The Growth Builder", line: "You want ideas that reach real customers." },
 };
